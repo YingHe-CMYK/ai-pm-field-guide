@@ -1,0 +1,14 @@
+{
+ "name": "ai-pm-interview-67b78b0",
+ "main": "worker.mjs",
+ "compatibility_date": "2026-06-15",
+ "workers_dev": true,
+ "preview_urls": false,
+ "observability": {"enabled": false},
+ "ai": {"binding": "AI"},
+ "ratelimits": [
+   {"name":"PER_VISITOR","namespace_id":"7432206","simple":{"limit":14,"period":60}}
+ ],
+ "durable_objects":{"bindings":[{"name":"ALLOWANCE","class_name":"Allowance"}]},
+ "migrations":[{"tag":"v1","new_sqlite_classes":["Allowance"]}]
+}
