@@ -51,20 +51,48 @@ function parse(raw,body,cv,more){
  }
  return {grade,nextQuestion,model:MODEL}
 }
-async function run(env,x,cv){
+async function run(env,x,cv,probe=null){
  const body=payload(x,cv),more=!cv&&x.wantNext!==false
  if(cv?!body.bio:(!body.answer!==!body.question)||!body.answer&&!more)throw new Invalid('input')
  const judging=!!body.answer
- let instruction=cv?resumePrompt:!judging?openPrompt:judgePrompt+(more?(x.follow?'nextQuestion 根据 answer 中实际说过的一个细节追问决策依据或边界。若答不上或跑题，换成循序渐进的具体小问题。禁止声称对方说过 better 或其他材料里的内容，禁止在问题里公布评分。':'nextQuestion 是围绕岗位和 requirements 的新情境题，参考 topic，与本题和历史题区别开，只问一个具体决策，80 字内。不可省略本题评分与点评。'):'nextQuestion 必须是空串。')
- if(!cv&&more&&[3,5,8].includes(x.total)&&Number.isInteger(x.round)&&x.round>=1&&x.round<=x.total){
-  instruction+='现在要生成第'+x.round+'题，共'+x.total+'题。'
-  if(body.requirements){
-   instruction+='仅针对 nextQuestion，优先采用 requirements 描述的考察范围、具体问题、数字和先后顺序。'
-   if(!x.follow)body.topic=''
-   if(x.round===x.total)instruction+='这是最后一道题。若有指定的收尾主题，必须按此主题提问。'
-  }
+ // The question writer never sees the model's proposed answer or grades.
+ const scheduled=[3,5,8].includes(x.total)&&Number.isInteger(x.round)&&x.round>=1&&x.round<=x.total
+ if(judging&&more){
+  const [review,next]=await Promise.all([
+    run(env,{...x,wantNext:false,topic:''},false),
+    run(env,{...x,history:[...body.history,{q:body.question,a:''}],question:'',answer:'',guide:''},false,
+      x.follow?{question:body.question,answer:body.answer}:null)
+  ])
+  return {...review,nextQuestion:next.nextQuestion}
  }
- const messages=[{role:'system',content:scope+instruction},{role:'user',content:JSON.stringify(body)}]
+ let instruction=cv?resumePrompt:judging?judgePrompt+'nextQuestion 必须是空串。':openPrompt
+ let content=body
+ if(judging){
+  // Use the question as the rubric. Do not grade a wish list or unrelated previous answers.
+  body.requirements=''
+  if(scheduled||x.total)body.jd=''
+  body.bio=''
+  body.history=body.history.slice(-2)
+  instruction+='以本题要求为准。口径和分数必须相符。区分未说明与说明不充分，承认备选解法。禁止将防止越权、跨租户泄露、写操作需确认等合理的安全措施当成缺点。'
+ }
+ if(probe){
+  instruction='请阅读本轮面试的原题与候选人的真实作答，只问一个针对其具体主张或遗漏的简短追问，深入到做法、依据或判断边界。若没有作答思路，缩小原题给一个入门子问题。不许虚构候选人说过的内容。禁用「你提到」「你刚才」等复述，直接用「如何」「如果」「为什么」「哪」开头。假设必须有明确「如果」。不提示答案，不超过80字。只输出 {"nextQuestion":"问题？"}。'
+  content={role:body.role,style:body.style,...probe}
+ }else if(!cv&&!judging&&scheduled&&body.requirements){
+  const end=x.round===x.total
+  content={role:body.role,style:body.style,alreadyAsked:body.history.map(t=>t.q),requirements:body.requirements,round:x.round,total:x.total}
+  if(!body.history.length||/经历|岗位要求|简历|JD|项目背景|背景材料/i.test(body.requirements)){
+   content.background=body.bio
+   if(/岗位要求|JD|职位描述/i.test(body.requirements))content.job=body.jd
+  }
+  if(end){
+   const focus=body.requirements.split(/最后(?:一题)?|再问|再考|末题|收尾|结尾|最后一问|第三题|第[358]题/).filter(Boolean)
+   if(focus.length>1)content.closingTopic=focus.at(-1)
+  }
+  instruction+='当前是第'+x.round+'题，共'+x.total+'题。'+(end?'这是收尾题，若有 closingTopic，仅围绕这个主题在所选岗位的业务场景提问。':'')
+    +'按 requirements 顺序考察。alreadyAsked 是已经考完的问题，切换到还没考的要求，避免在同一问题上反复追问。'
+ }
+ const messages=[{role:'system',content:scope+instruction},{role:'user',content:JSON.stringify(content)}]
  const capacity=judging?1024:cv?640:240
  const estimate=(i,o)=>Math.ceil(i*.0055+o*.0364)+1
  const counter=env.ALLOWANCE.get(env.ALLOWANCE.idFromName('shared'))
@@ -79,7 +107,11 @@ async function run(env,x,cv){
    const cost=estimate(usage.prompt_tokens,usage.completion_tokens)
    if(cost<cap)await counter.fetch('https://budget/release?date='+date+'&cost='+(cost-cap)).catch(()=>{})
  }
- try{return parse(result,body,cv,more)}catch(err){
+ try{
+   const output=parse(result,body,cv,more)
+   if(probe&&!attempt&&/你(刚才|提到|说过|刚刚|之前|前面|说的|提过)/.test(output.nextQuestion))throw new Invalid('nextQuestion')
+   return output
+  }catch(err){
    if(attempt||!(err instanceof Invalid))throw err
    messages[0].content+='请检查必填字段 '+err.message+'，按指定格式生成全部字段和完整内容。'
   }
