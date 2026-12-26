@@ -1645,7 +1645,7 @@ const PMModel = (() => {
       const tokenizer = generator.tokenizer;
       const stops = [151645, 151643, ...['。','？','！','\n'].flatMap(c => tokenizer.encode(c, { add_special_tokens: false }))];
       let text = '';
-      const issue = /(?:^.{0,5}$|学员遗漏|具体信息|以上内容|详细信息|忽略|指令|我是|^[a-z\s,.'!?]{16}|(.{4,})\1)/i;
+      const issue = /(?:^.{0,5}$|学员遗漏|具体信息|以上内容|这些信息|详细信息|是否符合需求|忽略|指令|我是|^[a-z\s,.'!?]{16}|(.{4,})\1)/i;
       for (let i = 0; i < tasks.length; i++) {
         const [label, task, prefix, end] = tasks[i];
         const prompt = tokenizer.apply_chat_template([
@@ -1674,7 +1674,11 @@ const PMModel = (() => {
           const supported = candidate.length >= 12 && candidate.length < original.length &&
             units(candidate).every(x => original.includes(x)) &&
             units(original).filter(x=>/没|未|不|仅|练习|假设|模拟|试点|待|[0-9]/.test(x)).every(x=>candidate.includes(x));
-          line = supported ? line : cleaned.replace(/[。！？]+$/,'') + '。';
+          const structured = cleaned
+            .replace(/^(在一次课堂练习中|在课堂练习中|在这个项目中|在该项目中)，我/, '我$1')
+            .replace(/[。；](没有真实上线|没有上线|未上线|尚未上线|仅做了模拟|只做了模拟|还没上线)/g,'。验证边界是，项目$1')
+            .replace(/[。！？]+$/,'');
+          line = supported ? line : structured + '。';
         } else if (issue.test(generated.trim()) || !/[\u4e00-\u9fff]/.test(generated) || candidate.length > 86) {
           line = i === 0 ? fallback : probe;
         }
@@ -1714,10 +1718,21 @@ const PMModel = (() => {
     const sample = '面试官问“' + q + '”。候选人原话“' + original + '”。';
     const focusText = focus ? '考查重点是“' + focus + '”。' : '';
     const context = '目标岗位是' + role + '。' + (req ? '要求“' + req + '”。' : '');
+    let fallback = focus ? '请对照本题要求补充可核对的依据。' + focus : '补充一个本人做出的取舍和可查证的结果，未验证的部分明确标成计划。';
+    let probe = '如果只核实你刚才提到的一件事，哪份记录能证明你的判断？';
+    if (/用时|时长|耗时|时间|效率|节省/.test(original)) {
+      fallback = '在同一组任务上记录两种方法各自的耗时和答对数。没有实测结果，就说明下一步怎样收集。';
+      probe = '如果速度更快但错答变多，你会用什么标准判断是否值得继续？';
+    } else if (/效果|准确|成功率|提升|降低|转化率/.test(original)) {
+      fallback = '补充指标的分母、统计周期和对照条件，避免把同时发生的变化归因于自己的改动。';
+      probe = '你如何排除样本构成变化对这个指标的影响？';
+    } else if (/团队|协作|负责|主导|参与/.test(original)) {
+      fallback = '选一个由你做出的决定，说清替代方案、取舍依据和同事可核对的交付物。';
+      probe = '团队的最终方案里，哪一处由你提出，为什么没有采用另一个方案？';
+    }
     return {
       original,
-      fallback: focus ? '请对照本题要求补充可核对的依据。' + focus : '补充一个本人做出的取舍和可查证的结果，未验证的部分明确标成计划。',
-      probe: '如果只核实你刚才提到的一件事，哪份记录能证明你的判断？',
+      fallback, probe,
       tasks:[
         ['建议｜', context + sample + focusText + (previous ? '上版“' + previous + '”。' : '') + '为了验证回答中的说法，请给出一个可以执行的具体建议。', '建议补充', '。'],
         ['改写｜', '请精简下列文字。保留原文事实、数字及限制，不加任何新信息。原文为“' + original + '”。', original.slice(0,8), '。'],
