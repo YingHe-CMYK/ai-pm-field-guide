@@ -1,0 +1,9 @@
+# AI 产品经理实战手册
+
+[打开在线课程](https://yinghe-cmyk.github.io/ai-pm-field-guide/) · [原声视频](https://yinghe-cmyk.github.io/ai-pm-field-guide/#video) · [求职与面试](https://yinghe-cmyk.github.io/ai-pm-field-guide/#interview)
+
+10 天实战学习计划，可选择每天 5、6 或 8 小时。12 章 96 课围绕用户调研、模型选型、原型、检索、智能体、评测、上线与求职展开。原课通过原平台播放器播放，可能受网络或平台限制。
+
+网站使用浏览器本地存储。学习记录与草稿只保存在当前浏览器，使用共享设备请注意清理。跨设备或域名使用前，请在设置中备份学习进度。练习中的业务数据为教学模拟，不能作为个人业绩。
+
+GitHub Pages 从 main 分支根目录发布。HTML 已内置课程正文、样式和交互逻辑。
