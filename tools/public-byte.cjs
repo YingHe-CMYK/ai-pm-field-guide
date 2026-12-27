@@ -34,16 +34,27 @@ function match(title,type){
 }
 const tags=['工作流','问答','召回','检索','意图识别','语义理解','重排','知识库','多模态','智能体','Agent','RAG','工具调用','模型训练','模型推理','模型评测','评估体系','评测体系','数据质量','数据标注','数据分析','人机交互','交互设计','用户体验','用户反馈','用户研究','需求分析','需求调研','数据安全','权限','稳定性','安全性','用户增长','转化率','留存','端到端','推荐系统','研发效能','强化学习','大语言模型','提示词','标签体系','语音交互','客户需求','商业化','解决方案']
 function summarize(text){
- const pieces=text.replace(/\r/g,'').split(/\n|[。；;]|(?:^|\s)\d+[、.．）]/).map(s=>s.trim().replace(/^(?:\d+[.、．）)]\s*)?(?:负责|主要负责|参与|主导|协助)?/,'')).filter(s=>s.length>6&&!/^团队介绍|^职位描述|^任职要求|^部门介绍/.test(s)&&!/https?:|@/.test(s))
- const needs=[]
- for(const p of pieces){
-  const split=p.split(/，|,/).map(s=>s.trim()).filter(s=>s.length>=8)
-  const z=split.find(s=>s.length<=30&&!/[和及与、的等]$/.test(s))||split[0]||p
-  if(!z||z.length<6||needs.includes(z))continue
-  needs.push(z.length<=30?z:z.slice(0,28)+'…')
-  if(needs.length===2)break
+ // Require action-led clauses. A team description cannot become a duty merely by appearing first.
+ const start=text.search(/(?:^|[\r\n])\s*1[、.．)）]/u)
+ const work=(start<0?text:text.slice(start))
+ const pieces=work.split(/\n|[。；;]|(?:^|\s)\d+[、.．）)]/u)
+ const action=/^(?:独立|协助|协同|参与|支持|主导|持续|重点|深度|深入|推动|负责|牵头|配合|通过|探索|推进|协作|规划|定义|制定|完善|实施|解决|保障|跟踪|提升|参与|构建|打造|建立|落地|运用|产出|开发|优化|设计|组织|引入|基于|协调|分析|改进|搭建|研究|实现|验证|打通|建设|迭代|识别|梳理|抽象|研发|拆解|管理|评估|撰写|对接|调研|挖掘|打磨|确保|结合|利用|围绕|把控|完成|改造|执行)/
+ const bad=/团队介绍|团队愿景|关于我们|我们的|我们|业务介绍|团队由|加入团队|加入字节|欢迎|职位描述|希望你|团队成员|人才组成|贡献者|诚邀|期待|https?:|@|岗位介绍|团队简介|业务背景/
+ const tasks=[]
+ for(let [i,p] of pieces.entries()){
+  p=p.trim().replace(/^[\d、.)）\s]+/u,'')
+  if(!p||bad.test(p))continue
+  const halves=p.split(/[,，]/u)
+  for(const phrase of halves){
+   const z=phrase.trim().replace(/^.{1,10}[:：]/u,'')
+   if(z.length<10||z.length>34||!action.test(z)||/(?:领域下|场景下|优先|以上|有经验|以及|和|及|等|为|与|的|能力强|配合|协作|方面|方向|协同|基础上|为基础|为导向|为目标|结合|包括|例如|提供|为主|围绕|、)$/.test(z))continue
+   const score=(/(?:系统|模型|数据|产品|方案|平台|工具|算法|内容|业务|评估|评测|流程|增长|质量|研发|架构|策略|优化|生成|治理)/.test(z)?3:0)+(/Agent|AI|大模型|智能|训练|推理|推荐|召回|检索|搜索|标注|语音|用户|视频|部署|体验|知识|代码/i.test(z)?2:0)+(z.length>=14?1:0)
+   if(!tasks.some(t=>t.z===z))tasks.push({z,i,score})
+  }
  }
- return needs
+ tasks.sort((a,b)=>b.score-a.score||a.i-b.i)
+ if(tasks.length<2)return []
+ return [tasks[0].z,(tasks.find(t=>t.i!==tasks[0].i)||tasks[1]).z]
 }
 module.exports=async function byte(browser,diagnostic){
  const out=new Map(),date=new Date(Date.now()+8*3600000).toISOString().slice(0,10)
@@ -63,10 +74,10 @@ module.exports=async function byte(browser,diagnostic){
       const [title,meta,...lines]=text.split(/\n/).map(s=>s.trim()).filter(Boolean)
       const hit=meta?.match(/^(.+?)正式(.+?)职位\s*ID\s*[：:]\s*(\S+)/)
       if(!title||!hit||!lines.length)continue
-      if(!/AI|大模型|LLM|知识库|语言模型|具身智能|豆包|智能体|算法|检索增强|向量检索|机器学习|智能搜索|智能助手|智能问答|智能客服|多模态|人工智能|AIGC|Agent|RAG\b|前沿模型/i.test(title+' '+lines.join(' ')))continue
+      if(!/\bAI\b|AI产品|AI应用|AI工程|AI数据|AI研发|AI算法|大模型|LLM|知识库|语言模型|具身智能|豆包|智能体|算法|检索增强|向量检索|机器学习|智能搜索|智能助手|智能问答|智能客服|多模态|人工智能|AIGC|Agent|RAG\b|前沿模型/i.test(title+' '+lines.join(' ')))continue
       const cities=hit[1].replace(/等\s*\d+\s*个城市.*/,'').split(/[、,，]/).map(s=>s.trim()).filter(Boolean)
       const needs=summarize(lines.join('\n')),terms=tags.filter(t=>lines.join('').toLowerCase().includes(t.toLowerCase())).slice(0,6)
-      if(!needs.length||!cities.length)continue
+      if(needs.length!==2||!cities.length)continue
       out.set(url,{title,company:'字节跳动',channel:'公司官网',city:cities[0],cities,area:'',moreCities:hit[1].includes('个城市'),salary:'未披露',exp:'未注明',edu:'未注明',role:match(title,hit[2]),needs,tags:terms,ref:hit[3],url,list,seen:date})
     }
     console.log('字节招聘',key,cards.length,'total',out.size)
