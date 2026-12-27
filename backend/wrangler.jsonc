@@ -7,6 +7,7 @@
  "observability": {"enabled": false},
  "ai": {"binding": "AI"},
  "ratelimits": [
+   {"name":"AUDIO_LIMIT","namespace_id":"7432207","simple":{"limit":30,"period":60}},
    {"name":"PER_VISITOR","namespace_id":"7432206","simple":{"limit":14,"period":60}}
  ],
  "durable_objects":{"bindings":[{"name":"ALLOWANCE","class_name":"Allowance"}]},

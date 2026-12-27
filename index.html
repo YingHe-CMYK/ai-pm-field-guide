@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="description" content="10 天 AI 产品经理实战课。看讲师原课、读 96 节图解、做交互实验和独立项目，用岗位模拟面试打磨简历与作品。"><meta name="theme-color" content="#ffffff"><title>AI 产品经理实战手册 · 从 0 到 1</title><style>*{box-sizing:border-box}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="description" content="10 天 AI 产品经理实战课。看讲师原课、读 96 节图解、做交互实验和独立项目，用岗位模拟面试打磨简历与作品。"><meta name="theme-color" content="#ffffff"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%2210%22 fill=%22%23dafa50%22/%3E%3Cpath d=%22M20 5V35M5 20H35M9 9L31 31M9 31L31 9%22 stroke=%22%231b232b%22 stroke-width=%226%22/%3E%3C/svg%3E"><title>AI 产品经理实战手册 · 从 0 到 1</title><style>*{box-sizing:border-box}
  :root{--ink:#151c2b;--muted:#596578;--line:#e1e6ee;--paper:#ffffff;--lime:#dafa50;--blue:#2454c9;--bar:232px;--white:#fff;--radius:15px;--mono:'SF Mono',Menlo,Consolas,monospace}
 body{margin:0;color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);-webkit-font-smoothing:antialiased}
 button,input,textarea,select{font:inherit;color:inherit}
@@ -851,7 +851,126 @@ aside .logo b{letter-spacing:.1px}
  :is(#app,#modal) .gradeHeader strong{font-size:25px}
  :is(#app,#modal) .critRow.better{padding:12px}
 }
-@media(max-width:520px){:is(#app,#modal) .aiFeedback{border-radius:10px;padding:12px}}</style></head><body><!--ISC License
+@media(max-width:520px){:is(#app,#modal) .aiFeedback{border-radius:10px;padding:12px}}
+#examiner .vcSetup{border-top:1px solid #dce3ee;margin:6px 0 13px;padding-top:14px}
+#examiner .vcPick,#examiner .vcTop,#examiner .vcSecondary{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#examiner .vcPick label{margin:0;font-weight:650;font-size:15px}
+#examiner .vcPick button{display:inline-flex;align-items:center;gap:6px;background:none;border:none;color:#1748c8;font-size:14px;font-weight:650;padding:4px}
+#examiner .vcSetup select{box-sizing:border-box;border:1px solid #d6ddeb;background:white;border-radius:10px;width:100%;font:inherit;font-size:15px;appearance:none;padding:11px 36px 11px 13px}
+#examiner .vcSetup .xeSelect{margin:8px 0 9px}
+#examiner #vcSample:not(:empty){display:block;color:#254e96;font-size:13px;margin:8px 0}
+#examiner label.vcCheck{display:inline-flex;gap:8px;margin:0;align-items:center;font-size:14px;font-weight:500;line-height:1.4;color:#344862;cursor:pointer}
+#examiner .vcCheck input{accent-color:#194fe1;margin:0;width:16px;height:16px}
+#examiner .vcConsent{margin:12px 0}
+#examiner .vcConsent p{font-size:13px;line-height:1.62}
+#examiner .vcStarts{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}
+#examiner .vcStarts button{padding:12px 5px}
+#examiner .vcStarts button.primary{background:#1a42d9;border-color:#1a42d9}
+#examiner .vcStarts button.primary:hover{background:#1232a4}
+#examiner #xeVoice{position:relative;margin:14px 0 18px;border:1px solid #d8e3f3;background:linear-gradient(160deg,#f2f6ff,white 64%,#f4f7fc);padding:16px 21px 10px;border-radius:17px;--signal:#315de9;text-align:center}
+#examiner #xeVoice[data-state=listening]{--signal:#058368;background:linear-gradient(155deg,#edfbf6,white 66%,#f4f7fc);border-color:#c9e6dc}
+#examiner #xeVoice[data-state=failed],#examiner #xeVoice[data-state=bad]{--signal:#ad4727}
+#examiner .vcTop{font-size:13px;color:#56657a;line-height:1.55}
+#examiner .vcPill{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--signal)}
+#examiner .vcWave{height:67px;width:min(300px,95%);display:flex;justify-content:center;align-items:center;gap:clamp(2px,.42vw,5px);margin:6px auto 4px}
+#examiner .vcWave i{display:block;background:var(--signal);border-radius:8px;height:6px;width:4px;opacity:0.96}
+#examiner .vcWave i:nth-child(-n+5),#examiner .vcWave i:nth-last-child(-n+5){opacity:.52}
+#examiner .vcWave i:nth-child(-n+2),#examiner .vcWave i:nth-last-child(-n+2){opacity:.25}
+#examiner #vcStatus{display:block;color:#17243b;font-size:20px;letter-spacing:-.03em;line-height:1.5}
+#examiner #vcNote{font-size:14px;color:#4a596e;margin:4px 0 15px;min-height:24px;line-height:1.62}
+#examiner #vcControls{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+#examiner #vcControls button{padding:9px 15px;border-radius:24px;min-height:42px}
+#examiner #vcControls button.primary{background:#192132}
+#examiner .vcSecondary{border-top:1px solid #dfe5ed;margin:17px 0 0;padding-top:6px}
+#examiner .vcSecondary .xeButton{font-size:14px}
+#examiner .vcSecondary .vcCheck,#examiner .vcSetup .vcCheck{font-size:14px;font-weight:500}
+#examiner .vcFocus{margin:10px 0 20px;padding:0;background:none;display:flex;justify-content:flex-end}
+#examiner .xeReport,#examiner .xeRoomHead,#examiner .xeAsk{scroll-margin-top:90px}
+#examiner .xeAsk:has(+.vc){margin-bottom:8px}
+#examiner .xeAsk:has(+.vc) h3{font-size:clamp(19px,1.7vw,24px);line-height:1.65}
+#examiner .vc ~ #xeAnswer{min-height:110px;height:120px}
+@media(max-width:600px){
+#examiner #xeVoice{padding:12px 10px 8px;border-radius:14px}
+#examiner .vcTop,#examiner .vcSecondary{font-size:12px;gap:5px}
+#examiner #vcStatus{font-size:18px}
+#examiner #vcNote{font-size:13px;margin:5px 0 12px}
+#examiner .vcWave{height:50px}
+#examiner #vcControls{gap:6px}
+#examiner #vcControls button{font-size:13px;padding:7px 10px}
+#examiner #vcControls button:not(.primary) svg{display:none}
+#examiner .vcSecondary .vcCheck,#examiner .vcSecondary .xeButton{font-size:12px}
+#examiner .vcSecondary button{padding:6px 0}
+#examiner .vcStarts button{font-size:14px}
+#examiner .vcStarts button:not(.primary) svg{display:none}
+}
+@media(max-width:365px){#examiner .vcSecondary,#examiner .vcTop{justify-content:center}#examiner .vcStarts{grid-template-columns:1fr}}
+
+#examiner .xeConfig .vcSetup{margin:17px 0 0}
+#examiner .xeActions .vcConsent{margin:20px 0}
+#examiner .vcSetup .vcPick{line-height:1.55}
+#examiner .xeActions .vcStarts{margin-top:12px}
+#examiner .xeActions .vcStarts .primary svg{flex-shrink:0}
+#examiner .vrReview{margin-bottom:22px;overflow-wrap:anywhere;--vr-ink:#152331;--vr-blue:#244abe}
+#examiner .vrStats{display:flex;align-items:flex-start;flex-wrap:wrap;gap:12px 0}
+#examiner .vrStats div{padding-inline:clamp(15px,2vw,34px);border-inline-start:1px solid var(--xe-line)}
+#examiner .vrStats div:first-child{border:none;padding-inline-start:0}
+#examiner .vrStats b{font-size:17px;line-height:1.6;display:block;color:var(--vr-ink);font-variant-numeric:tabular-nums}
+#examiner .vrStats small{display:block;margin-bottom:1px}
+#examiner .vrNote,#examiner .vrWarning{font-size:14px;color:#55657a;line-height:1.7}
+#examiner .vrNote{margin:9px 0 18px}
+#examiner .vrTakeaways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+#examiner .vrTakeaways article,#examiner .vrBlank{background:#f1f7f3;color:#23352e;padding:16px 19px;border-radius:13px}
+#examiner .vrTakeaways .vrChange{background:#f1f5ff;color:#1e3051}
+#examiner .vrHead,#examiner .vrMoves,#examiner .vrActions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+#examiner .vrHead{justify-content:space-between}
+#examiner .vrHead strong{color:#166048;font-weight:680;font-size:16px}
+#examiner .vrChange strong{color:var(--vr-blue)}
+#examiner .vrHead button{display:inline-flex;align-items:center;gap:5px;font-size:14px;color:inherit;line-height:1.55;padding:3px 0}
+#examiner .vrHead .ico{height:16px;width:16px}
+#examiner .vrHead button:hover{text-decoration:underline}
+#examiner .vrTakeaways p{font-size:16px;margin:8px 0 0;line-height:1.72;white-space:pre-wrap}
+#examiner .vrTakeaways .vrQuote{color:#475768;font-size:15px;border-inline-start:2px solid #a5bfb1;padding-inline-start:10px;margin:12px 0}
+#examiner .vrChange .vrQuote{border-color:#a3b6eb}
+#examiner .vrPlan{border:0;border-block:1px solid var(--xe-line);border-radius:0;margin:18px 0 16px}
+#examiner .vrPlan>summary{font-size:16px;padding:13px 2px;gap:9px}
+#examiner .vrPlan>summary small{font-weight:450}
+#examiner .vrPlan[open]>summary{margin-bottom:0}
+#examiner .vrPlan article{border-top:1px solid var(--xe-line);padding:16px 2px}
+#examiner .vrPlan .vrHead b{font-size:15px;color:var(--vr-blue)}
+#examiner .vrPlan p{margin:6px 0 0;color:#32425f;font-size:16px;line-height:1.72}
+#examiner .vrPlan .vrQuestion{font-weight:610;color:var(--xe-ink)}
+#examiner .vrPlan .vrMethod{color:#4d6175;font-size:15px}
+#examiner .vrMoves{margin-top:10px}
+#examiner :is(.vrActions,.vrMoves) .xeButton{padding:8px 12px;min-height:38px;font-size:14px}
+#examiner .vrActions .xeButton:first-child{color:white;background:#1c2026;border-color:#1c2026}
+#examiner .vrActions .xeButton:first-child:hover{background:#3a4050}
+#examiner .vrActions .xeButton:first-child .ico{color:var(--xe-citrus)}
+#examiner .vrWarning{display:block;margin-top:8px}
+#examiner .xeItem{scroll-margin-top:90px}
+@media(max-width:690px){
+ #examiner .vrTakeaways{grid-template-columns:1fr;gap:10px}
+ #examiner .vrStats{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+ #examiner .vrStats div{padding:0;border:0}
+ #examiner .vrStats div:nth-child(2){grid-row:1;grid-column:2}
+ #examiner .vrStats b{font-size:15px}
+ #examiner .vrTakeaways article{padding:13px 15px}
+ #examiner .vrActions{gap:7px}
+ #examiner .vrActions .xeButton{padding-inline:9px;flex:auto;white-space:nowrap}
+ #examiner .vrActions .xeButton:first-child{width:100%}
+ #examiner .vrNote,#examiner .vrWarning{font-size:13px}
+}
+#vrPaper{display:none}
+@media print{
+ body.vrPrinting{display:block!important;background:#fff!important;color:#151b24!important;margin:0!important;padding:0!important;overflow:visible!important;height:auto!important}
+ body.vrPrinting>*:not(#vrPaper){display:none!important}
+ body.vrPrinting #vrPaper{display:block!important;position:static;overflow:visible;height:auto;width:auto;background:#fff;color:#151b24;font:11pt/1.66 "PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+ #vrPaper h1,#vrPaper h2,#vrPaper h3{font-weight:700;line-height:1.45;color:#121b2a;margin:1em 0 .42em;break-after:avoid;page-break-after:avoid}
+ #vrPaper h1{font-size:20pt;margin-top:0}
+ #vrPaper h2{font-size:14pt;border-top:1pt solid #b7bfcb;padding-top:.6em}
+ #vrPaper h3{font-size:12pt}
+ #vrPaper p,#vrPaper blockquote{white-space:pre-wrap;orphans:3;widows:3;font:inherit;margin:.45em 0;color:inherit}
+ #vrPaper blockquote{border-inline-start:2pt solid #8892a4;padding-inline-start:10pt}
+}</style></head><body><!--ISC License
 
 Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2023 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2025.
 
@@ -1994,7 +2113,7 @@ const PMModel=(()=>{
  }
  async function turn(data,signal){
   const r=await call('turn',data,signal),g=r.grade
-  if(data.answer){
+  if(data.answer&&data.voiceTask!=='next'){
    if(!g||!Array.isArray(g.dims)||g.dims.length!==5||g.dims.some(n=>!Number.isInteger(n)||n<0||n>20)||g.score!==g.dims.reduce((n,v)=>n+v,0)||['good','gap','fix','better'].some(k=>!g[k]||typeof g[k]!=='string'||!g[k].trim()))throw invalid()
    if(!g.quote||typeof g.quote!=='string'||!data.answer.includes(g.quote))g.quote=data.answer.slice(0,65)
   }
@@ -2015,7 +2134,7 @@ const PMModel=(()=>{
    ${[['good','做得好的地方'],['gap','哪里丢分'],['fix','具体怎么改'],['better','换一种说法']].map(([k,h])=>`<div class="critRow ${k}"><b>${h}</b><p>${esc(g[k])}</p></div>`).join('')}
    <small class="aiOnly">在线 AI 对本次作答的建议，仅供练习。请核对事实，保留你真实做过的部分。</small></section>`
  }
- return {dimensions,turn,resume,gradeView}
+ return {api,dimensions,turn,resume,gradeView}
 })()
 /* Local text retrieval only. The reusable index never includes a visitor's text. */
 function jobMatch(jd,resume,roleIndex){
@@ -2128,6 +2247,545 @@ function jobMatch(jd,resume,roleIndex){
   }).sort((a,b)=>b.score-a.score||a.index-b.index).slice(0,2).map(({index,title})=>({index,title}))
   return {lines,suggest}
 }
+// Conversation audio is held in RAM only. No microphone is acquired on load or restore.
+const PMVoice=(()=>{
+ const api=PMModel.api,$=id=>document.getElementById(id),panel=()=>$('xeVoice')
+ const mic='<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-3 0h6"/></svg>'
+ const button=(cmd,label,symbol,kind='')=>`<button type="button" class="xeButton ${kind}" data-vc="${cmd}">${symbol==='mic'?mic:symbol?ico(symbol):''}${label}</button>`
+ const pref=()=>{try{return JSON.parse(localStorage.getItem('pm.voice.settings.1')||'{}')||{}}catch{return {}}}
+ const options=pref()
+ if(!['female','male','device'].includes(options.voice))options.voice='male'
+ options.auto=options.auto!==false
+ function remember(){try{localStorage.setItem('pm.voice.settings.1',JSON.stringify(options))}catch{}}
+ function config(){
+  return `<div class="vcSetup">
+    <div class="vcPick"><label for="vcPick">面试官声音</label><button type="button" data-vc="sample">${ico('volume-2')}试听</button></div>
+    <div class="xeSelect"><select id="vcPick" aria-label="面试官声音">${[['male','云希 · 沉稳男声'],['female','晓晓 · 清晰女声'],['device','设备中文语音']].map(([k,v])=>'<option value="'+k+'" '+(options.voice===k?'selected':'')+'>'+v+'</option>').join('')}</select>${ico('chevron-down')}</div>
+    <small role="status" id="vcSample"></small>
+    <label class="vcCheck"><input type="checkbox" id="vcAuto" ${options.auto?'checked':''}>停顿后自动提交回答</label>
+   </div>`
+ }
+ const consent=()=>`<div class="xeConsent vcConsent">${ico('lock-keyhole')}<p>点击开始后，岗位资料和问答由 Cloudflare Workers AI 处理。语音模式会申请麦克风权限，回答分段上传转写，本页不保存录音。<span id="vcProvider">${provider()}</span>请先隐去个人和公司敏感信息。</p></div>`
+ const provider=()=>options.voice==='device'?'设备语音由浏览器提供。':'万象数据仅接收提问文字用于配音。'
+ let current=null,ctx=null,stream=null,pipe=null,playback=null,sequence=0,attempt=0,sample=false
+ let record=null,pending=[],isBusy=false,fault=null,stamp=0,animation=0,deadline=0
+ let phase='paused',message='',sub='',auto=false,pre='',paused=false,buffer=null,barLevel=0,hold=false
+ const active=()=>!!current&&current.s===current.owner()&&!!panel()
+ const enabled=on=>stream?.getAudioTracks().forEach(t=>t.enabled=on)
+ const supports=()=>!!(navigator.mediaDevices?.getUserMedia&&(window.AudioContext||window.webkitAudioContext))
+ function canvas(){
+  return `<section id="xeVoice" class="vc" aria-label="语音对话" data-state="paused">
+    <div class="vcTop"><span class="vcPill">${mic} 语音面试</span><span id="vcAudioLabel"></span></div>
+    <div class="vcWave" aria-hidden="true">${Array.from({length:33},(_,i)=>'<i style="--bar:'+i+'"></i>').join('')}</div>
+    <strong id="vcStatus" role="status" aria-live="polite"></strong><p id="vcNote"></p>
+    <div id="vcControls"></div>
+    <div class="vcSecondary"><label class="vcCheck"><input id="vcLiveAuto" type="checkbox" ${options.auto?'checked':''}>停顿后自动提交</label>${button('text','改用文字','message-square-text','light')}</div>
+   </section>`
+ }
+ function paint(){
+  if(!panel())return
+  const state=active()?phase:'paused',v=panel()
+  v.dataset.state=state
+  $('vcStatus').textContent=active()?message:'语音已暂停'
+  $('vcNote').textContent=active()?sub:'点击继续后再打开麦克风。已有回答可以直接修改。'
+  $('vcAudioLabel').textContent=(options.voice==='device'?'设备语音':options.voice==='male'?'云希':'晓晓')+'  ·  '+(state==='listening'?'麦克风已开启':'麦克风已关闭')
+  $('vcLiveAuto').checked=options.auto
+  const pause=button('pause','暂停','pause'),repeat=button('repeat','再听一次','volume-2'),resume=button('resume','继续回答','mic','primary')
+  let controls=''
+  if(['playing','fetching'].includes(state))controls=button('cut','直接回答','mic','primary')+pause
+  else if(state==='listening')controls=button('done','说完了','check','primary')+pause+repeat
+  else if(state==='processing')controls=button('pause','暂停提交','pause')
+  else if(state==='bad')controls=button('retry','重试转写','rotate-ccw','primary')+button('discard','舍弃这段','x')
+  else if(state==='failed')controls=repeat+(options.voice==='device'?'':button('device','设备朗读','volume-2'))+button('cut','看题回答','mic','primary')
+  else if(state==='connecting')controls=button('pause','取消','x')
+  else controls=resume+repeat
+  $('vcControls').innerHTML=controls
+  if($('xeAnswer')){
+   $('xeAnswer').readOnly=state==='processing'
+   const submit=document.querySelector('#examiner [data-ex="send"]')
+   if(submit)submit.disabled=!$('xeAnswer').value.trim()||['processing','bad'].includes(state)
+  }
+  cancelAnimationFrame(animation)
+  const bars=[...v.querySelectorAll('.vcWave i')]
+  const run=['playing','listening','fetching','processing','connecting'].includes(state)
+  function draw(t){
+   if(!v.isConnected)return
+   const scale=state==='listening'?Math.min(.98,barLevel*8):state==='playing'?Math.min(.96,.15+barLevel*4):run?.27:.13
+   bars.forEach((b,i)=>{b.style.height=(4+scale*(12+30*Math.sin(i/32*Math.PI))*Math.abs(Math.sin(i*.54+t*.004)+.4*Math.sin(i*.28-t*.009)))+'px'})
+   if(run&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)animation=requestAnimationFrame(draw)
+  }
+  draw(performance.now())
+ }
+ function status(k,m,n=''){phase=k;message=m;sub=n;paint()}
+ function ac(){
+  if(!ctx||ctx.state==='closed')ctx=new (window.AudioContext||window.webkitAudioContext)()
+  if(ctx.state!=='running')ctx.resume().catch(()=>{})
+  return ctx
+ }
+ function stopAudio(){
+  sequence++
+  const b=playback;playback=null
+  b?.abort();barLevel=0
+ }
+ function release(){
+  attempt++
+  if(pipe){pipe.onaudioprocess=null;pipe.disconnect();pipe=null}
+  if(stream){for(const t of stream.getTracks()){t.onended=null;t.stop()}stream=null}
+  clearTimeout(deadline);barLevel=0
+ }
+ function wait(){
+  stamp++;stopAudio();release();cancelAnimationFrame(animation)
+  for(const p of pending)p.ctrl?.abort()
+  pending=[];fault=null;isBusy=false;record=null;hold=false;buffer=null;current=null;paused=true;sample=false
+ }
+ function reset(){
+  wait()
+  if(ctx){const old=ctx;ctx=null;old.close().catch(()=>{})}
+ }
+ function updateDraft(text){
+  if(!active())return
+  current.s.draft=text.slice(0,2400)
+  if($('xeAnswer'))$('xeAnswer').value=current.s.draft
+  if($('xeLength'))$('xeLength').textContent=current.s.draft.length+' / 2400 字'
+  current.save()
+ }
+ function wave(frames){
+  const length=frames.reduce((sum,x)=>sum+x.length,0),out=new ArrayBuffer(44+length*2),d=new DataView(out)
+  const u32=(i,n)=>d.setUint32(i,n,true),u16=(i,n)=>d.setUint16(i,n,true)
+  u32(0,0x46464952);u32(4,36+length*2);u32(8,0x45564157);u32(12,0x20746d66);u32(16,16);u16(20,1);u16(22,1);u32(24,16000);u32(28,32000);u16(32,2);u16(34,16);u32(36,0x61746164);u32(40,length*2)
+  let offset=44
+  for(const f of frames)for(let i=0;i<f.length;i++,offset+=2)d.setInt16(offset,Math.min(32767,Math.max(-32768,f[i]*32767)),true)
+  return out
+ }
+ async function io(action,body,ctrl,max){
+  const timer=setTimeout(()=>ctrl.abort(),max)
+  try{
+   const r=await fetch(api+action,{method:'POST',signal:ctrl.signal,credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',headers:{'Content-Type':action==='listen'?'audio/wav':'application/json'},body})
+   if(!r.ok)throw Error((await r.json().catch(()=>null))?.error||'语音服务响应异常。')
+   return action==='listen'?await r.json():await r.arrayBuffer()
+  }catch(e){throw Error(e.name==='AbortError'?'语音请求已停止或超时。':e instanceof TypeError?'未连接到语音服务。':e.message)}
+  finally{clearTimeout(timer)}
+ }
+ function speakDevice(text,b,start){
+  return new Promise((resolve,reject)=>{
+   if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return reject(Error('当前浏览器没有设备语音。'))
+   const u=new SpeechSynthesisUtterance(text)
+   const pick=v=>/natural|premium|enhanced|在线|云希|晓晓|自然/i.test(v.name)?3:/google|tingting|美佳|yuna/i.test(v.name)?2:1
+   const voices=speechSynthesis.getVoices().filter(v=>/^zh[-_](CN|Hans)/i.test(v.lang)).sort((a,c)=>pick(c)-pick(a))
+   if(voices.length)u.voice=voices[0]
+   u.lang='zh-CN';u.rate=.98;u.onstart=start;u.onend=resolve;u.onerror=()=>reject(Error('设备中文语音不可用。'))
+   b.signal.onabort=()=>{speechSynthesis.cancel();resolve()}
+   speechSynthesis.speak(u)
+  })
+ }
+ async function play(text,mode,started){
+  stopAudio()
+  const b=playback=new AbortController()
+  if(mode==='device')return speakDevice(text,b,started)
+  const c=ac()
+  let audio=buffer?.text===text&&buffer?.mode===mode?buffer.audio:null
+  if(!audio){
+   const data=await io('speak',JSON.stringify({text,voice:mode}),b,17500)
+   if(b.signal.aborted)return
+   audio=await c.decodeAudioData(data)
+   if(!b.signal.aborted)buffer={text,mode,audio}
+  }
+  if(b.signal.aborted)return
+  if(c.state!=='running')throw Error('浏览器暂停了播放，请点击再听一次。')
+  return new Promise(resolve=>{
+   const src=c.createBufferSource(),meter=c.createAnalyser(),a=new Uint8Array(128)
+   src.buffer=audio;meter.fftSize=256;src.connect(meter);meter.connect(c.destination)
+   const level=setInterval(()=>{meter.getByteFrequencyData(a);barLevel=a.reduce((sum,n)=>sum+n,0)/128/255},75)
+   src.onended=()=>{clearInterval(level);src.disconnect();meter.disconnect();resolve()}
+   b.signal.onabort=()=>{clearInterval(level);try{src.stop()}catch{}resolve()}
+   src.start();started()
+  })
+ }
+ async function preview(){
+  if(sample){reset();if($('vcSample'))$('vcSample').textContent='';return}
+  reset();sample=true;ac()
+  const el=$('vcSample')
+  el.textContent='正在准备试听…'
+  const job=play('我们先从你的项目聊起。你当时是怎么判断，问题出在检索，而不是模型本身的？',options.voice,()=>{el.textContent='正在试听 · 再点一次停止'}),token=sequence
+  try{await job;if(token===sequence)el.textContent=''}catch(e){if(token===sequence)el.textContent='试听未成功，请重试或换一种声音。'}
+  finally{if(token===sequence)reset()}
+ }
+ async function acquire(){
+  if(!supports())throw Error('当前浏览器不能使用麦克风。请用新版 Safari、Chrome 或 Edge 打开课程。')
+  const c=ac(),id=++attempt
+  if(stream?.getAudioTracks()[0]?.readyState==='live')return true
+  const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1},video:false})
+  if(!current||attempt!==id||document.hidden){s.getTracks().forEach(t=>t.stop());return false}
+  stream=s;enabled(false)
+  const track=s.getAudioTracks()[0]
+  track.onended=()=>pause('麦克风已断开，请重新连接。')
+  const input=c.createMediaStreamSource(s)
+  pipe=c.createScriptProcessor(2048,1,1)
+  pipe.onaudioprocess=e=>{if(phase==='listening'&&active())feed(e.inputBuffer.getChannelData(0),e.inputBuffer.sampleRate)}
+  input.connect(pipe);pipe.connect(c.destination)
+  return true
+ }
+ function permissionError(e){
+  return e.name==='NotAllowedError'?'没有麦克风权限。请在浏览器的网站设置中允许麦克风，或改用文字。':e.name==='NotFoundError'?'没有找到麦克风，请连接后再试。':e.name==='NotReadableError'?'麦克风正被其他程序占用。':'麦克风未连接，请检查浏览器权限或改用文字。'
+ }
+ async function open(repeat=true){
+  if(!active())return
+  const ref=current
+  paused=false
+  status('connecting','正在连接麦克风','允许使用麦克风后才会开始录音。')
+  try{if(!await acquire()||ref!==current||paused)return}
+  catch(e){if(ref===current){release();status('paused','暂时无法使用语音',permissionError(e))}return}
+  if(!repeat)return beginRecord()
+  enabled(false)
+  const q=current.q
+  status('fetching','面试官准备提问','播放时麦克风静音，可以直接开始回答。')
+  const job=play(q.q,options.voice,()=>{if(active()&&current===ref)status('playing','面试官正在说','听完后直接说出你的回答。')}),token=sequence
+  try{
+   await job
+   if(token!==sequence||!active()||current!==ref||paused)return
+   deadline=setTimeout(()=>{if(active()&&token===sequence)beginRecord()},230)
+  }catch(e){if(token===sequence&&active()){release();status('failed','没有成功播放问题',e.message+' 可以看题回答，或点击再听一次。')}}
+ }
+ function beginRecord(){
+  if(!active()||!stream||document.hidden)return
+  clearTimeout(deadline);stopAudio();enabled(true);paused=false;hold=false;barLevel=0
+  record={pre:[],parts:[],noise:.002,voiced:0,gap:0,heard:false,time:0,started:0,len:0,seconds:0}
+  status('listening','轮到你了，直接说就好',options.auto?'说完停顿约 3 秒后自动提交。':'说完点击「说完了」，可以先修改转写。')
+ }
+ function feed(raw,sr){
+  const r=record
+  if(!r||paused)return
+  const ratio=sr/16000,out=new Float32Array(Math.floor(raw.length/ratio)),dt=out.length/16000
+  let energy=0
+  for(let i=0;i<out.length;i++){
+   const a=Math.floor(i*ratio),end=Math.max(a+1,Math.floor((i+1)*ratio));let s=0
+   for(let j=a;j<end;j++)s+=raw[j]
+   out[i]=s/(end-a);energy+=out[i]*out[i]
+  }
+  const rms=Math.sqrt(energy/out.length)
+  barLevel=.52*barLevel+.48*rms
+  r.time+=dt
+  const threshold=Math.max(.008,Math.min(.05,r.noise*3.0)),loud=rms>threshold
+  if(!loud)r.noise=r.noise*.94+rms*.06
+  if(!r.parts.length&&!loud){
+   r.pre.push(out)
+   while(r.pre.length*dt>.38)r.pre.shift()
+  }else{
+   if(!r.parts.length){r.parts=r.pre;r.pre=[]}
+   r.parts.push(out);r.len+=dt
+  }
+  if(loud){r.gap=0;r.voiced+=dt;r.seconds+=dt}
+  else r.gap+=dt
+  if(r.voiced>=.16&&!r.heard){
+   r.heard=true;message='正在听你回答';$('vcStatus').textContent=message
+  }
+  if(r.gap>.66&&r.parts.length&&r.voiced<.16){r.parts=[];r.len=0;r.voiced=0}
+  if(r.parts.length&&(r.len>=14||(r.len>=6&&r.gap>.34)||(r.gap>.75&&r.voiced>=.16)))flush()
+  if(r.time>35&&!r.heard)return pause('暂时没有检测到人声。准备好后可以继续。')
+  if(r.heard){
+   const remaining=3.1-r.gap
+   const el=$('vcNote')
+   if(el)el.textContent=options.auto&&r.gap>1?'继续说可补充，约 '+Math.ceil(Math.max(0,remaining))+' 秒后提交。':pending.length?'正在转写，你可以继续说。':options.auto?'说完停顿约 3 秒后自动提交。':'说完后点击「说完了」确认转写。'
+   if(options.auto&&remaining<=0||r.time>150||!options.auto&&r.gap>22)complete(options.auto&&r.time<=150)
+  }
+ }
+ function flush(){
+  const r=record
+  if(!r?.parts.length)return
+  if(r.voiced>.12){
+   const step=r.parts.at(-1).length/16000
+   const trim=Math.floor(Math.max(0,r.gap-.23)/step)
+   pending.push({wav:wave(trim?r.parts.slice(0,-trim):r.parts),sec:r.voiced})
+   pump()
+  }
+  r.parts=[];r.len=0;r.voiced=0;r.pre=[]
+ }
+ async function pump(){
+  if(isBusy||fault||!pending.length||!active())return
+  const p=pending[0],ref=stamp
+  p.ctrl=new AbortController()
+  isBusy=true
+  try{
+   const res=await io('listen',p.wav,p.ctrl,26000)
+   if(ref!==stamp||!active())return
+   pending.shift()
+   if(typeof res.text==='string'&&res.text.trim()){
+    const q=current.q,a=current.s.draft.trim()
+    const t=res.text.trim().replace(/问题集合(大模型|提示词|模型版本|知识库)/g,'问题集和$1')
+     .replace(/(门店|小流量|逐步|版本|先做|开展|进行|小范围|小规模)(?:挥度|灰渡)/g,'$1灰度')
+     .replace(/(?:挥度|灰渡)(发布|上线|放量|测试|策略)/g,'灰度$1').replace(/跃拳(访问|调用|操作|查询)/g,'越权$1')
+    q.voice=true;q.voicedTime=(q.voicedTime||0)+p.sec;q.spokenSeconds=Math.max(1,Math.round(q.voicedTime))
+    updateDraft(a+(a&&!/[，。？、！,.?!]$/.test(a)?'，':'')+t)
+    if(current.s.draft.length>=2400){auto=false;hold=true;release();status('paused','已到回答字数上限','请检查并精简转写，再手动提交。')}
+   }
+  }catch(e){
+   if(ref!==stamp||!active())return
+   fault=e;auto=false;release();paused=true
+   if(record?.parts.length)flush()
+   status('bad','这一段未转写成功',e.message+' 录音暂存在本页，可重试。')
+  }finally{
+   if(ref===stamp){
+    isBusy=false
+    if(!fault){if(pending.length)pump();else if(phase==='processing')settle()}
+   }
+  }
+ }
+ function complete(automatic){
+  if(!active()||phase!=='listening')return
+  enabled(false);flush();record=null;auto=automatic
+  status('processing','正在整理你的回答','转写完成后可以在下方看到文字。')
+  if(!pending.length)settle()
+ }
+ function settle(){
+  if(!active())return
+  if(!current.s.draft.trim()){release();status('paused','刚才没听清','请靠近麦克风再说一次，也可以直接输入文字。');return}
+  if(auto&&!paused&&!document.hidden&&!hold){
+   status('processing','已转写，即将提交','点击暂停提交可先修改文字。')
+   const ref=stamp
+   deadline=setTimeout(()=>{if(ref===stamp&&active()&&!paused&&!document.hidden&&auto)current.send()},450)
+  }else{release();status('paused','已暂停，检查你的回答','可以继续说、修改下方文字，或手动发送。')}
+ }
+ function pause(reason='',quiet=false){
+  if(!current)return
+  paused=true;auto=false;stopAudio();release()
+  if(!quiet)flush()
+  record=null
+  if(fault)return
+  status(pending.length?'processing':'paused',pending.length?'正在保存转写':'语音已暂停',reason||'麦克风已关闭。可继续说，也可以编辑下方的回答。')
+ }
+ function leaving(){if(current)reset();else if(sample)reset()}
+ function bind(s,owner,save,send,txt,live){
+  if(!panel()||!s?.voice||s.complete)return
+  const q=s.rounds.at(-1)
+  if(!q||q.a!==null)return
+  if(current?.q===q){paint();return}
+  const shouldPlay=live&&!s.draft&&!s.pending
+  wait()
+  current={s,owner,save,send,txt,q}
+  if(shouldPlay&&!document.hidden)open(true)
+  else status('paused','语音已暂停','点击继续回答或再听一次。麦克风不会自动重启。')
+ }
+ function unlock(){reset();try{ac()}catch{}}
+ function input(){if(active()&&['listening','playing','fetching','connecting'].includes(phase))pause('正在手动修改，请确认后发送。')}
+ function usable(){return !active()||(!fault&&!pending.length&&phase!=='processing')}
+ function interrupt(){
+  if(!active())return true
+  if((pending.length||fault||record?.voiced>.12)&&!confirm('还有未完成的语音，离开将丢失这部分内容。要继续吗？'))return false
+  reset();return true
+ }
+ document.addEventListener('change',e=>{
+  if(e.target.id==='vcPick'){leaving();options.voice=e.target.value;remember();if($('vcProvider'))$('vcProvider').textContent=provider();if($('vcSample'))$('vcSample').textContent=''}
+  if(['vcAuto','vcLiveAuto'].includes(e.target.id)){options.auto=e.target.checked;remember();if(!options.auto)auto=false}
+ })
+ document.addEventListener('click',e=>{
+  const cmd=e.target.closest('[data-vc]')?.dataset.vc
+  if(!cmd)return
+  if(cmd==='sample')return preview()
+  if(!active())return
+  if(cmd==='text'){const t=current.txt;if(interrupt())t();return}
+  if(cmd==='done')return complete(options.auto)
+  if(cmd==='pause')return pause()
+  if(cmd==='device'){options.voice='device';return open(true)}
+  if(cmd==='cut'||cmd==='resume'||cmd==='repeat'){
+   if(pending.length)return
+   if(phase==='listening'&&record?.voiced>.12){pause('已保留你的回答，再点一次重播。');return}
+   stopAudio();clearTimeout(deadline);record=null;return open(cmd==='repeat')
+  }
+  if(cmd==='retry'||cmd==='discard'){
+   if(cmd==='discard')pending.shift()
+   fault=null;paused=true;auto=false
+   if(!pending.length)return status('paused','语音已暂停','点击继续回答重新录制。')
+   status('processing','正在重试转写','完成后请核对下方文字。');pump()
+  }
+ })
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(current&&!fault)pause('你离开了面试窗口，已关闭麦克风。最后一段未转写的声音已丢弃。',true);if(sample)reset()}})
+ window.addEventListener('pagehide',reset)
+ return {wait,config,consent,mic,canvas,bind,leaving,reset,unlock,input,interrupt,usable,supports}
+})()
+// Summarize only evidence already stored in this interview. No network or fresh ratings.
+const PMVoiceReport=(()=>{
+ const e=esc
+ const str=value=>typeof value==='string'?value.trim():''
+ const ages=['业务一面','技术深挖','压力追问']
+ const focus=[
+  '用一句话重述题目要你做的决定，第一句先给出选择。删去与这个选择无关的背景。',
+  '补充一个你放弃的方案，说明决定取舍的约束，再说出什么变化会让你改选。',
+  '挑一个关键动作，讲清谁来做、依据什么输入、如何验收，以及失败后交给谁。',
+  '给一个结论补上证据来源。涉及比例就补分子、分母和观察时间，没有实测就明确标为假设。',
+  '给出一个方案不成立的反例，说明触发暂停的信号、补救动作和恢复前要验证的条件。'
+ ]
+ const timed=n=>Number.isInteger(n)&&n>=0
+ const duration=seconds=>{
+  if(!timed(seconds))return '未记录'
+  if(seconds<60)return seconds+' 秒'
+  const hrs=Math.floor(seconds/3600),min=Math.floor(seconds%3600/60),sec=seconds%60
+  return [hrs?hrs+' 小时':'',min?min+' 分钟':'',sec?sec+' 秒':''].filter(Boolean).join(' ')
+ }
+ function valid(g){
+  return Array.isArray(g?.dims)&&g.dims.length===5&&g.dims.every(v=>Number.isInteger(v)&&v>=0&&v<=20)&&g.score===g.dims.reduce((a,b)=>a+b,0)
+ }
+ function excerpt(row){
+  // Never put words into the candidate's mouth when a generated quote was paraphrased.
+  const quote=str(row.g?.quote)
+  return (quote&&row.a.includes(quote)?quote:row.a).slice(0,100)
+ }
+ function summarize(s){
+  const names=PMModel.dimensions
+  const p=s.p||{},style=ages[p.style]||'',role=str(p.role)||((DATA.roles?.[p.r]?.title||'AI')+'产品经理')
+  const rows=(Array.isArray(s.rounds)?s.rounds:[]).map((q,i)=>{
+   const a=str(q.a),g=a&&valid(q.grade)?q.grade:null
+   const voice=typeof q.voice==='boolean'?q.voice:timed(q.spokenSeconds)&&q.spokenSeconds>0?true:null
+   const seconds=voice&&timed(q.spokenSeconds)?q.spokenSeconds:null
+   const mode=!a?'未作答':voice===true?'语音'+(seconds===null?'':' '+duration(seconds)):voice===false?'文字':'方式未记录'
+   const dim=g?g.dims.indexOf(Math.min(...g.dims)):-1
+   const task=!a?'先独立回答这道题，再说明自己的判断依据和还需确认的条件。':!g?'对照原答，划出结论和证据，再给出一个可能推翻结论的条件。':g.score===100?'尝试在 45 秒内讲完，再改变一个前提，看决定是否依然成立。':focus[dim]
+   return {i,q:str(q.q)||'题目未记录',a,g,mode,seconds,voice,dim,task,follow:!!q.follow,model:str(q.model),tip:str(q.tip)}
+  })
+  const answers=rows.filter(r=>r.a),graded=answers.filter(r=>r.g)
+  const total=Number.isSafeInteger(p.total)&&p.total>=rows.length?p.total:rows.length
+  const completeScore=graded.length>0&&graded.length===answers.length&&!s.legacy
+  const sum=values=>values.reduce((x,y)=>x+y,0)
+  const score=completeScore?Math.round(sum(graded.map(r=>r.g.score))/total):null
+  const totals=names.map((_,i)=>sum(graded.map(r=>r.g.dims[i])))
+  const dims=completeScore?totals.map(n=>Math.round(n*5/total)):[]
+  const best=graded.slice().sort((x,y)=>y.g.score-x.g.score)[0]
+  const weakest=totals.indexOf(Math.min(...totals))
+  const improve=graded.slice().sort((x,y)=>x.g.dims[weakest]-y.g.dims[weakest]||x.g.score-y.g.score)[0]
+  const spoken=answers.filter(r=>r.voice===true),typed=answers.filter(r=>r.voice===false).length,unknown=answers.length-spoken.length-typed
+  const times=spoken.filter(r=>timed(r.seconds))
+  const elapsed=Number.isFinite(s.startedAt)&&Number.isFinite(s.endedAt)&&s.startedAt>=0&&s.endedAt>=s.startedAt?duration(Math.round((s.endedAt-s.startedAt)/1000)):'未记录'
+  const countMode=[spoken.length?'语音 '+spoken.length+' 题':'',typed?'文字 '+typed+' 题':'',unknown?'方式未记录 '+unknown+' 题':''].filter(Boolean).join('，')
+  const mode=countMode||(s.voice===true?'语音面试，未作答':s.voice===false?'文字面试，未作答':'没有已提交的回答')
+  const audio=times.length?duration(sum(times.map(r=>r.seconds)))+(times.length!==spoken.length?'（仅 '+times.length+' 题有记录）':''):''
+  const stats=[['本场用时',elapsed],['作答方式',mode],...(audio?[['语音时长',audio]]:[])]
+  const main=rows.filter(r=>r.a&&!r.follow).length
+  const timing=elapsed==='未记录'?'':'本场用时包含思考和等待。'
+  const note='已答主问题 '+main+' 题，追问 '+(answers.length-main)+' 题。'+timing+(spoken.length?'语音题根据提交的文字内容复盘，未评判语速或口音。':'')
+  const takeaways=[]
+  if(best&&best.g.score>0&&str(best.g.good)&&!/^本轮(未|还没)/.test(str(best.g.good)))takeaways.push({label:'值得保留',i:best.i,quote:excerpt(best),body:str(best.g.good)})
+  if(improve){
+   const perfect=totals[weakest]===graded.length*20
+   if(!perfect)takeaways.push({label:'优先改进 · '+names[weakest],i:improve.i,quote:excerpt(improve),body:str(improve.g.gap)||str(improve.g.fix)||focus[weakest]})
+   else if(rows.some(r=>!r.a))takeaways.push({label:'先补未答题',i:rows.find(r=>!r.a).i,quote:'',body:'已评题目均为满分。先练未回答的问题，再尝试换一个场景。'})
+   else takeaways.push({label:'下一步挑战',i:best.i,quote:'',body:best.task})
+  }
+  const brief=answers.length?'本次没有可核对的分项评分。先从原答标出依据，再练一次。':'本场尚未提交回答。先选一道题，用一句话说出决定，再补一条可核对的依据。'
+  return {role,style,date:str(s.date),stats,rows,total,names,score,dims,note,takeaways,brief,answered:answers.length,legacy:!!s.legacy}
+ }
+ const verb=(id,label,icon='')=>`<button type="button" class="xeButton" data-vr="${id}">${icon?ico(icon):''}${e(label)}</button>`
+ const badge=r=>r.g&&r.g.score<100?PMModel.dimensions[r.dim]:r.g?'限时复述':r.a?'回看原答':'补答'
+ function view(s){
+  const r=summarize(s)
+  return `<section class="vrReview" aria-label="本场面试摘要">
+   <div class="vrStats">${r.stats.map(([title,value])=>`<div><small>${title}</small><b>${e(value)}</b></div>`).join('')}</div>
+   <p class="vrNote">${e(r.note)}</p>
+   ${r.takeaways.length?`<div class="vrTakeaways">${r.takeaways.map((card,index)=>`<article class="${index?'vrChange':'vrKeep'}">
+    <div class="vrHead"><strong>${e(card.label)}</strong><button type="button" data-vr="locate:${card.i}" aria-label="查看第 ${card.i+1} 题的完整回答">第 ${card.i+1} 题 ${ico('text-search')}</button></div>
+    ${card.quote?`<p class="vrQuote">「${e(card.quote)}」</p>`:''}
+    <p>${e(card.body)}</p></article>`).join('')}</div>`:`<p class="vrBlank">${e(r.brief)}</p>`}
+   ${r.rows.length?`<details class="vrPlan"><summary>逐题复练计划 <small>${r.rows.length} 题</small></summary>
+    ${r.rows.map(t=>`<article><div class="vrHead"><b>第 ${t.i+1} 题 · ${e(badge(t))}</b><small>${e(t.mode)}</small></div>
+     <p class="vrQuestion">${e(t.q)}</p>
+     ${str(t.g?.fix)?`<p>${e(t.g.fix)}</p>`:''}<p class="vrMethod">${e(t.task)}</p>
+     <div class="vrMoves">${verb('locate:'+t.i,'查看原答','text-search')}${r.legacy?'':`<button type="button" class="xeButton" data-ex="redo:${t.i}">${ico('rotate-ccw')}重练此题</button>`}</div></article>`).join('')}
+   </details>`:''}
+   <div class="vrActions">${verb('copy','复制完整报告','copy')}${verb('save','下载 Markdown','file-down')}${verb('print','打印报告','file-text')}</div>
+   <small class="vrWarning">完整报告含面试原答和点评。分享前请核对个人信息。</small>
+   <template class="vrData">${e(JSON.stringify(r))}</template>
+  </section>`
+ }
+ // Copy, print and Markdown use a common document so collapsed on-screen questions are never omitted.
+ function sections(r){
+  const output=[]
+  const emit=(kind,value)=>{if(str(value))output.push([kind,str(value)])}
+  const h=s=>emit('h2',s),text=s=>emit('p',s),quote=s=>emit('blockquote',s)
+  emit('h1','面试复盘 · '+r.role)
+  text([r.date,r.style,'已答 '+r.answered+' / '+r.total+' 题'].filter(Boolean).join('　'))
+  text(r.stats.map(([label,value])=>label+'　'+value).join('　·　'))
+  text(r.note)
+  if(r.score!==null){
+   h('综合评分　'+r.score+' / 100')
+   text(r.names.map((name,j)=>name+' '+r.dims[j]).join('　'))
+   text('综合评分为全部已评题得分之和除以计划轮数，四舍五入取整。各维度换算成百分制。未答题计零分，不生成点评。')
+  }else text('本次没有完整评分，以下按保存的记录展示。')
+  if(r.takeaways.length)for(const t of r.takeaways){
+   h(t.label+'　·　第 '+(t.i+1)+' 题')
+   if(t.quote)quote('原答节选　'+t.quote)
+   text(t.body)
+  }else text(r.brief)
+  for(const t of r.rows){
+   h('第 '+(t.i+1)+' 题　'+(t.follow?'追问':'主问题')+'　·　'+t.mode+(t.g?'　·　'+t.g.score+' / 100':''))
+   emit('h3',t.q)
+   if(t.a)quote(t.a)
+   if(t.g){
+    text(r.names.map((key,j)=>key+' '+t.g.dims[j]+' / 20').join('　'))
+    if(str(t.g.quote)&&t.a.includes(t.g.quote))text('原答节选　'+t.g.quote)
+    for(const [k,name] of [['good','亮点'],['gap','待补充'],['fix','修改建议'],['better','参考作答']])if(str(t.g[k]))text(name+'　'+t.g[k])
+   }else if(t.tip)text('当时的建议　'+t.tip)
+   else if(t.a)text('本题未保存评分。')
+   else text(r.legacy?'未保存回答。':'本题未答，没有 AI 点评。')
+   text('复练动作　'+t.task)
+  }
+  if(r.total>r.rows.length)text('提前结束，另有 '+(r.total-r.rows.length)+' 道题未出题。')
+  const models=[...new Set(r.rows.map(t=>t.model).filter(Boolean))]
+  if(models.length)text('本场评分模型　'+models.join('、'))
+  text('本报告依据已保存的问答和点评整理。AI 建议只供练习，改写中的事实和数字请与原始材料核对。')
+  return output
+ }
+ function markdown(s){
+  // Escape Markdown delimiters, HTML and new block starters in candidate-supplied text.
+  return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+    .replace(/([\\\x60*_[\]{}()#+!|~$])/g,'\\$1')
+    .replace(/(^|\n)[ \t]*([.=\-]|[0-9]+\.)/g,(_,prefix,b)=>prefix+b.slice(0,-1)+'\\'+b.at(-1))
+ }
+ function format(doc,md=false){
+  const sign={h1:'# ',h2:'## ',h3:'### ',blockquote:'> ',p:''}
+  return doc.map(([tag,value])=>md?sign[tag]+markdown(value).replace(/\r\n?|\n/g,tag==='blockquote'?'\n> ':'  \n'):value).join('\n\n')+'\n'
+ }
+ function printReport(doc){
+  if(typeof window.print!=='function'){toast('当前浏览器不支持打印，可以下载 Markdown 报告。');return}
+  document.getElementById('vrPaper')?.remove()
+  const el=document.createElement('article')
+  el.id='vrPaper'
+  for(const [tag,value] of doc){
+   const part=document.createElement(tag)
+   part.textContent=value
+   el.append(part)
+  }
+  document.body.append(el)
+  document.body.classList.add('vrPrinting')
+  let timer
+  const cleanup=()=>{
+   clearTimeout(timer);window.removeEventListener('afterprint',cleanup)
+   el.remove()
+   if(!document.getElementById('vrPaper'))document.body.classList.remove('vrPrinting')
+  }
+  window.addEventListener('afterprint',cleanup,{once:true})
+  timer=setTimeout(cleanup,180000)
+  try{window.print()}catch{cleanup();toast('无法打开打印窗口，请下载 Markdown 报告。')}
+ }
+ document.addEventListener('click',event=>{
+  const btn=event.target.closest('#examiner [data-vr]'),section=btn?.closest('.vrReview')
+  if(!section)return
+  const [action,idx]=btn.dataset.vr.split(':')
+  if(action==='locate'){
+   const item=section.closest('.xeInside')?.querySelectorAll('.xeItem')[Number(idx)]
+   if(!item)return
+   item.open=true
+   item.querySelector('summary')?.focus({preventScroll:true})
+   item.scrollIntoView({block:'start'})
+   return
+  }
+  const r=JSON.parse(section.querySelector('.vrData').content.textContent),doc=sections(r)
+  if(action==='copy')return copy(format(doc))
+  if(action==='save'){
+   const date=r.date.replace(/[^0-9]+/g,'-').replace(/^-|-$/g,'')
+   download('面试复盘'+(date?'-'+date:'')+'.md',format(doc,true))
+  }
+  if(action==='print')printReport(doc)
+ })
+ return {view}
+})()
 // The browser holds drafts and transcripts. Online inference requires a user action.
 const PMExam = (() => {
   const key='pm.interview.exam.v2', previousKey='pm.interview.exam.v1', bank=DATA.hiring, roles=DATA.roles;
@@ -2135,6 +2793,8 @@ const PMExam = (() => {
   const recent=bank.flatMap((q,i)=>q.source?.title?[i]:[]);
   const e=esc, clip=(s,n)=>String(s||'').replace(/\s+/g,' ').trim().slice(0,n);
   const norm=s=>String(s||'').toLowerCase().replace(/[\s\p{P}\p{S}]/gu,'');
+  let voiceLive=false;
+  const reviews=new Map();
   let state, legacy=[], live=false, working=null, notice='', activeArchive=-1, durable=true;
   function saved(k){
     try {return JSON.parse(localStorage.getItem(k))||{}}catch{return {}}
@@ -2215,7 +2875,7 @@ const PMExam = (() => {
     const p=state.config;
     const field=(name,label,ph,n,limit)=>`<label class="xeField"><span>${label}</span><textarea rows="${n}" data-xf="${name}" maxlength="${limit}" placeholder="${e(ph)}">${e(p[name])}</textarea></label>`;
     return `<div class="xeFrame">
-    <div class="xeIntro">${emblem()}<div><h2>AI 面试官</h2><p>告诉我你想面试的岗位。我会根据你的回答追问，结束后逐题给分，指出差距并示范怎么回答。</p></div></div>
+    <div class="xeIntro">${emblem()}<div><h2>AI 面试官</h2><p>选好岗位，和面试官聊一场。根据你的回答继续追问，结束后逐题复盘。</p></div></div>
     <div class="xeSetup"><div class="xeConfig">
       <div class="xeCols"><label class="xeField"><span>岗位方向</span><div class="xeSelect"><select data-xf="r">${roles.map((x,i)=>`<option value="${i}" ${p.r===i?'selected':''}>${e(x.title)}</option>`).join('')}</select>${ico('chevron-down')}</div></label>
       <label class="xeField"><span>目标岗位</span><input type="text" maxlength="60" data-xf="role" value="${e(p.role)}" placeholder="如 AI 客服产品经理"></label></div>
@@ -2225,14 +2885,15 @@ const PMExam = (() => {
       <details class="xeOptional" ${p.jd||p.bio?'open':''}><summary>岗位描述与项目背景 <small>选填</small></summary>
       ${field('jd','岗位要求（JD）','粘贴目标职位的核心职责，留空使用所选方向的练习岗位。',3,2400)}
       ${field('bio','简历或项目经历','只保留你亲自做过的事。请隐去姓名、联系方式和公司信息。',3,1600)}${importFields(p)}</details>
+      ${PMVoice.config()}
     </div>
     <div class="xeActions">
       <fieldset><legend>面试风格</legend><div class="xeOptions">${styles.map((x,i)=>`<label><input type="radio" name="exstyle" data-xf="style" value="${i}" ${p.style===i?'checked':''}><span>${x}</span></label>`).join('')}</div></fieldset>
       <fieldset><legend>面试轮数 <small>含追问</small></legend><div class="xeOptions">${[3,5,8].map(n=>`<label><input type="radio" name="exrounds" data-xf="total" value="${n}" ${p.total===n?'checked':''}><span>${n} 轮</span></label>`).join('')}</div></fieldset>
-      <div class="xeConsent">${ico('lock-keyhole')}<p>仅在点击开始、发送回答或请求下一题时，才会将填写的材料和相关问答交给在线 AI（Cloudflare Workers AI · GLM 4.7 Flash）处理。请先删除姓名、联系方式、单位及客户机密。</p></div>
-      ${invoke('ai',bank[p.seed]?'用指定题开始 AI 面试':'开始 AI 面试','primary','messages-square')}
-      <p class="xeSub">每道题按五个维度评分。面试结束后可查看原文、失分原因、改写示范和追问。</p>
-    </div></div></div>${archive()}`;
+      ${PMVoice.consent()}
+      <div class="vcStarts"><button type="button" data-ex="voice" class="xeButton primary">${PMVoice.mic}开始语音面试</button>
+      ${invoke('ai','文字面试','','messages-square')}</div>
+        </div></div></div>${archive()}`;
   }
   function importFields(p){
     const w=saved('pm.interview.1').work;
@@ -2255,6 +2916,8 @@ const PMExam = (() => {
       <progress aria-label="在线 AI 正在回复"></progress>${invoke('stop','停止等待','light','x')}</div>`;
   }
   function stage(s){
+    if(s.reviewing)return `<div class="xeFrame"><div class="xeInside"><h2>正在生成面试复盘</h2><p>已收到 ${s.rounds.filter(q=>q.grade).length} / ${s.rounds.filter(q=>q.a).length} 份逐题点评。麦克风已关闭。</p>
+    ${working?loading():`<div class="xeAlert" role="alert"><p>${e(notice||'有评分未完成，问答已保留。')}</p>${invoke('review','继续生成报告','primary','rotate-ccw')}</div>`}</div></div>`
     const done=s.rounds.filter(x=>x.a!=null), q=s.rounds.at(-1), ready=q&&q.a===null, n=done.length;
     const interrupted=!working&&s.pending;
     return `<div class="xeFrame"><div class="xeRoomHead"><div>${emblem()}<div><h2>AI 面试官</h2><p>${e(roleName(s.p))} · ${styles[s.p.style]}</p></div></div>
@@ -2265,7 +2928,8 @@ const PMExam = (() => {
       ${interrupted?`<div class="xeAlert" role="alert"><p>${e(notice||'上次在线请求未完成。已保留面试进度，请重试。')}</p>${invoke('retry',s.pending==='finish'?'重试评分并结束':s.pending==='skip'?'重试下一题':'重新请求','light','rotate-ccw')}</div>`:''}
       ${ready?`<div class="xeAsk"><div class="xeRow"><span>${q.follow?'面试官追问':'面试官提问'}</span><small>${sourceName[q.source]}</small></div>
         <h3 id="xeQuestion" tabindex="-1">${e(q.q)}</h3></div>
-        <label for="xeAnswer" class="xeLabel">我的回答</label><textarea id="xeAnswer" rows="5" maxlength="2400" ${working?'readonly':''} placeholder="先回答问题，再讲你的选择、理由和证据。没有做过的部分可以明确说是计划。">${e(s.draft||'')}</textarea>
+        ${s.voice&&!working&&!interrupted?PMVoice.canvas():''}
+        <label for="xeAnswer" class="xeLabel">${s.voice?'语音转写 · 可编辑':'我的回答'}</label><textarea id="xeAnswer" rows="5" maxlength="2400" ${working?'readonly':''} placeholder="${s.voice?'说话停顿时会分段显示转写。也可以直接打字。':'先回答问题，再讲你的选择、理由和证据。没有做过的部分可以明确说是计划。'}" >${e(s.draft||'')}</textarea>
         <div class="xeRow xeBottom"><small id="xeLength">${(s.draft||'').length} / 2400 字</small><div>${working?'':invoke('skip','跳过此题','light')}
         <button type="button" data-ex="send" class="xeButton primary" ${s.draft?.trim()&&!working?'':'disabled'}>${ico('send')}${n===s.p.total-1?'提交并查看评分':'发送回答'}</button></div></div>
         <p class="xeSub xeNotice">${ico('lock-keyhole')} 发送回答或请求下一题时，岗位材料与相关问答会交给在线 AI。请先脱敏，跳过的题目计 0 分。</p>`:''}
@@ -2288,9 +2952,8 @@ const PMExam = (() => {
         <p>跳过和提前结束时未答的题目按 0 分计，不产生 AI 评语。模型意见供练习参考，请核对改写中的事实和数字，分数不预测录用结果。</p>
         ${models.length?`<p class="xeSub">本场评分模型　${e(models.join('、'))}</p>`:''}
       </details>
-      ${focus?`<div class="xeTip"><b>先练第 ${focus.i+1} 题 · ${focus.q.grade.score} 分</b>
-        <p>${e(focus.q.grade.fix)}</p><p class="xeSub">${score===100?'五个维度均已满分，可以换一组题目检验迁移能力。':'整场得分最低的维度为「'+e(PMModel.dimensions[weakest])+'」。'}</p>
-        ${invoke('redo:'+focus.i,'重练这一题','','rotate-ccw')}</div>`:'<div class="xeTip">本次没有已评分的回答。重练任意一道题，发送后即可收到 AI 点评。</div>'}
+      ${PMVoiceReport.view(s)}
+      ${focus?`<div class="xeTip vcFocus">${invoke('redo:'+focus.i,'重练最低分题 · 第 '+(focus.i+1)+' 题','','rotate-ccw')}</div>`:''}
       <div class="xeRow"><h3>逐题点评</h3>${invoke(activeArchive>=0?'closeArchive':'again',activeArchive>=0?'返回':'再面一场','primary','rotate-ccw')}</div>
       ${s.rounds.map((q,i)=>{
         const next=s.rounds[i+1],item=bank[q.id];
@@ -2317,17 +2980,29 @@ const PMExam = (() => {
     const root=document.getElementById('examiner');
     if(!root||!live)return;
     root.outerHTML=shell();
-    if(focus)document.getElementById('xeQuestion')?.focus({preventScroll:true});
+    syncVoice()
+    if(focus){
+      document.getElementById('xeQuestion')?.focus({preventScroll:true})
+      if(state?.current?.voice)document.querySelector('.xeAsk')?.scrollIntoView({block:'start'})
+    }
   }
   function cancel(){
     const op=working;working=null;
     if(op)op.ctrl.abort();
   }
-  function start(){
+  function syncVoice(){
+    const s=state?.current
+    if(live&&s?.voice&&!s.complete&&!working&&!s.reviewing)
+      PMVoice.bind(s,()=>state?.current,persist,()=>query('answer'),()=>{s.voice=false;voiceLive=false;paint()},voiceLive)
+  }
+  function start(voice=false){
     if(working||state.current)return;
     activeArchive=-1;notice='';
+    voiceLive=voice
+    PMVoice.reset()
+    if(voice)PMVoice.unlock()
     const p={...state.config};
-    const s=state.current={online:true,p,rounds:[],draft:'',date:new Date().toLocaleDateString('zh-CN'),complete:false,pending:''};
+    const s=state.current={online:true,startedAt:Date.now(),voice,p,rounds:[],draft:'',date:new Date().toLocaleDateString('zh-CN'),complete:false,pending:''};
     if(Number.isInteger(p.seed)&&bank[p.seed]){
       s.rounds.push({q:bank[p.seed].q,id:p.seed,source:'seed',follow:false,a:null});
       delete state.config.seed;
@@ -2359,10 +3034,35 @@ const PMExam = (() => {
       style:styles[p.style],round:s.rounds.length+1,total:p.total,history,question:answer?q.q:'',answer,topic:wantNext?topic:'',guide:answer?guide:'',follow,wantNext};
     return {data,id,q};
   }
-  function finishHere(s){
-    const current=s.rounds.at(-1);
-    if(current?.a===null)current.a='';
-    s.complete=true;s.pending='';s.draft='';notice='';paint();
+  function gradeLater(s,q,data){
+    const job={ctrl:new AbortController()}
+    reviews.set(q,job)
+    job.promise=PMModel.turn({...data,voiceTask:'grade',wantNext:false,topic:''},job.ctrl.signal).then(response=>{
+      if(state?.current!==s||q.a!==data.answer)return
+      q.grade=gradeChecked(response.grade,data.answer);q.model=String(response.model||'');persist()
+    }).catch(()=>{}).finally(()=>reviews.delete(q))
+    return job.promise
+  }
+  async function finishHere(s){
+    PMVoice.reset();voiceLive=false
+    const last=s.rounds.at(-1)
+    if(last?.a===null)last.a=''
+    s.endedAt??=Date.now()
+    const missing=s.rounds.filter(q=>q.a&&!q.grade)
+    if(missing.length){
+      const op=working={ctrl:new AbortController(),message:'正在汇总本场评分与复练建议…'}
+      s.reviewing=true;s.pending='';notice='';paint()
+      for(const q of missing){
+        const i=s.rounds.indexOf(q)
+        const data={role:roleName(s.p),style:styles[s.p.style],total:s.p.total,history:s.rounds.slice(0,i).map(x=>({q:x.q,a:x.a})),question:q.q,answer:q.a}
+        await (reviews.get(q)?.promise||gradeLater(s,q,data))
+        if(op!==working||state?.current!==s)return
+      }
+      working=null
+      if(s.rounds.some(q=>q.a&&!q.grade)){notice='有评分未完成。已保留所有回答，请重试缺少的点评。';return paint()}
+    }
+    s.reviewing=false;s.complete=true;s.pending='';s.draft='';notice='';paint()
+    if(live)document.querySelector('.xeReport')?.scrollIntoView({block:'start'})
   }
   async function query(action){
     const s=state.current;
@@ -2370,16 +3070,21 @@ const PMExam = (() => {
     if(['answer','finish'].includes(action)&&!s.draft.trim())return;
     const {data,id,q}=requestData(s,action);
     if(!data.answer&&!data.wantNext)return finishHere(s);
-    const op=working={ctrl:new AbortController(),message:data.answer?(data.wantNext?'AI 正在评阅你的回答并准备下一题…':'AI 正在评阅最后一题…'):'AI 正在结合岗位要求出题…'};
+    if(s.voice){
+      data.voiceTask=data.answer?(data.wantNext?'next':'grade'):'question'
+      PMVoice.wait()
+    }
+    const op=working={ctrl:new AbortController(),message:s.voice&&data.wantNext?(data.answer?'面试官正在准备下一问…':'正在根据岗位准备问题…'):data.answer?(data.wantNext?'AI 正在评阅你的回答并准备下一题…':'AI 正在评阅最后一题…'):'AI 正在结合岗位要求出题…'};
     s.pending=action;notice='';paint();
     try{
       const response=await PMModel.turn(data,op.ctrl.signal);
       if(working!==op||s!==state.current)return;
-      const grade=data.answer?gradeChecked(response.grade,data.answer):null;
+      const grade=data.answer&&data.voiceTask!=='next'?gradeChecked(response.grade,data.answer):null;
       const text=typeof response.nextQuestion==='string'?response.nextQuestion.trim():'';
       if(data.wantNext&&(!text||s.rounds.some(r=>norm(r.q)===norm(text))))throw new Error('AI 未返回新的问题。你的作答仍保留，请重试。');
       if(q){
         q.a=data.answer;
+        if(q.a){q.voice=!!q.voice;if(data.voiceTask==='next')gradeLater(s,q,data)}
         if(grade){q.grade=grade;q.model=String(response.model||'')}
       }
       s.draft='';s.pending='';working=null;
@@ -2389,7 +3094,7 @@ const PMExam = (() => {
     }catch(error){
       if(working!==op||s!==state.current)return;
       working=null;
-      notice=(error?.message||'在线服务未响应。')+(q?' 本轮尚未记分，回答仍在下方。':' 面试设置已保留。');
+      PMVoice.reset();voiceLive=false;notice=(error?.message||'在线服务未响应。')+(q?' 本轮尚未记分，回答仍在下方。':' 面试设置已保留。');
       paint();
     }
   }
@@ -2400,7 +3105,7 @@ const PMExam = (() => {
   function applyAction(action){
     const [task,arg]=action.split(':'),s=state.current;
     if(task==='stop'){
-      cancel();notice='已停止等待。已发出的内容可能仍在处理，本次结果不计入成绩。';return paint();
+      cancel();PMVoice.reset();voiceLive=false;notice='已停止等待。已发出的内容可能仍在处理，本次结果不计入成绩。';return paint();
     }
     if(working)return;
     if(task==='unseed'){delete state.config.seed;return paint()}
@@ -2409,18 +3114,24 @@ const PMExam = (() => {
       if((p.jd||p.bio)&&!confirm('用已保存的岗位和项目经历替换当前两项材料？'))return;
       p.jd=clip(w[p.r+'_jd'],2400);p.bio=clip(w[p.r+'_cv'],1600);return paint();
     }
+    if(task==='review')return finishHere(s)
+    if(task==='voice')return start(true)
     if(task==='ai')return start();
-    if(task==='back'){state.current=null;notice='';return paint()}
-    if(task==='retry')return query(s.pending||'opening');
-    if(task==='send')return s.draft.trim()?query('answer'):undefined;
+    if(task==='back'){PMVoice.reset();voiceLive=false;state.current=null;notice='';return paint()}
+    if(task==='retry'){if(s.voice){voiceLive=true;PMVoice.unlock()}return query(s.pending||'opening')}
+    if(task==='send'){
+      if(s.voice&&!PMVoice.usable())return toast('请等待转写完成，或先暂停再发送。')
+      if(s.voice&&!PMVoice.interrupt())return
+      return s.draft.trim()?query('answer'):undefined
+    }
     if(task==='skip'){
       if(s.draft.trim()&&!confirm('跳过会放弃本题草稿并计 0 分，确定跳过吗？'))return;
-      return query('skip');
+      if(!PMVoice.interrupt())return;return query('skip');
     }
     if(task==='finish'){
       const hasDraft=s.draft.trim();
       if(!confirm((hasDraft?'当前草稿将交给在线 AI 评分。':'')+'立即结束面试？未答题按零分计。'))return;
-      return hasDraft?query('finish'):finishHere(s);
+      if(!PMVoice.interrupt())return;return hasDraft?query('finish'):finishHere(s);
     }
     if(task==='again'){saveReport();activeArchive=-1;return paint()}
     if(task==='archive'){if(!archives()[+arg])return;activeArchive=+arg;return paint()}
@@ -2430,7 +3141,7 @@ const PMExam = (() => {
       if(!q||from.legacy)return;
       saveReport();activeArchive=-1;notice='';
       const p={...from.p,total:1};
-      state.current={online:true,p,rounds:[{id:q.id,q:q.q,a:null,source:'review',follow:false}],draft:'',date:new Date().toLocaleDateString('zh-CN'),complete:false,pending:''};
+      voiceLive=!!from.voice;if(voiceLive)PMVoice.unlock();state.current={online:true,startedAt:Date.now(),voice:voiceLive,p,rounds:[{id:q.id,q:q.q,a:null,source:'review',follow:false}],draft:'',date:new Date().toLocaleDateString('zh-CN'),complete:false,pending:''};
       paint(true);
     }
   }
@@ -2438,7 +3149,7 @@ const PMExam = (() => {
     const el=event.target;
     if(!live||working||!el.closest('#examiner'))return;
     if(el.id==='xeAnswer'&&state.current){
-      state.current.draft=el.value;
+      PMVoice.input();state.current.draft=el.value;
       if(state.current.pending){
         state.current.pending='';notice='';
         document.querySelector('#examiner .xeAlert[role="alert"]')?.remove();
@@ -2469,10 +3180,10 @@ const PMExam = (() => {
     nav('interview/5')
   }
   function clear(){
-    cancel();state=null;activeArchive=-1;legacy=[];notice='';durable=true;
+    cancel();PMVoice.reset();voiceLive=false;for(const v of reviews.values())v.ctrl.abort();reviews.clear();state=null;activeArchive=-1;legacy=[];notice='';durable=true;
     try{localStorage.removeItem(key);localStorage.removeItem(previousKey)}catch{}
   }
-  return {fromCard,view:shell,mounted(active){live=!!active},clear};
+  return {fromCard,view:shell,mounted(active){live=!!active;if(!live){voiceLive=false;PMVoice.leaving()}else syncVoice()},clear};
 })();
 // Keep drafts separate from course backups. Network requests start only on an explicit AI action.
 const PMCoach=(()=>{

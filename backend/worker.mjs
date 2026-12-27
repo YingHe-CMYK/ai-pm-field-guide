@@ -1,3 +1,4 @@
+import {listen,speak} from './speech.mjs'
 // Dedicated to the course. Never log or store questions, candidate answers, CVs, IPs or model output.
 const origins=new Set(['https://yinghe-cmyk.github.io','https://ai-pm-field-guide.advaita-3828.chatgpt.site'])
 const MODEL='@cf/zai-org/glm-4.7-flash'
@@ -57,6 +58,9 @@ async function run(env,x,cv,probe=null){
  const judging=!!body.answer
  // The question writer never sees the model's proposed answer or grades.
  const scheduled=[3,5,8].includes(x.total)&&Number.isInteger(x.round)&&x.round>=1&&x.round<=x.total
+ if(judging&&more&&x.voiceTask==="next"){
+  return run(env,{...x,history:[...body.history,{q:body.question,a:''}],voiceTask:"question",question:"",answer:"",guide:""},false,x.follow?{question:body.question,answer:body.answer}:null)
+ }
  if(judging&&more){
   const [review,next]=await Promise.all([
     run(env,{...x,wantNext:false,topic:''},false),
@@ -73,7 +77,7 @@ async function run(env,x,cv,probe=null){
   if(scheduled||x.total)body.jd=''
   body.bio=''
   body.history=body.history.slice(-2)
-  instruction+='以本题要求为准。口径和分数必须相符。区分未说明与说明不充分，承认备选解法。禁止将防止越权、跨租户泄露、写操作需确认等合理的安全措施当成缺点。'
+  instruction+='以本题要求为准。口径和分数必须相符。语音转写可能有同音错字，请按上下文理解原意，不要因同音字扣分。对部分相关、只答到一部分的回答应按实际覆盖的要点给分。区分未说明与说明不充分，承认备选解法。禁止将防止越权、跨租户泄露、写操作需确认等合理的安全措施当成缺点。'
  }
  if(probe){
   instruction='请阅读本轮面试的原题与候选人的真实作答，只问一个针对其具体主张或遗漏的简短追问，深入到做法、依据或判断边界。若没有作答思路，缩小原题给一个入门子问题。不许虚构候选人说过的内容。禁用「你提到」「你刚才」等复述，直接用「如何」「如果」「为什么」「哪」开头。假设必须有明确「如果」。不提示答案，不超过80字。只输出 {"nextQuestion":"问题？"}。'
@@ -87,10 +91,17 @@ async function run(env,x,cv,probe=null){
   }
   if(end){
    const focus=body.requirements.split(/最后(?:一题)?|再问|再考|末题|收尾|结尾|最后一问|第三题|第[358]题/).filter(Boolean)
-   if(focus.length>1)content.closingTopic=focus.at(-1)
+   if(focus.length>1){
+    const last=focus.at(-1).trim().replace(/^[，。；、,.\s]*(问|考察|考查|考|聊|谈谈|谈)?/,'')
+    if(last.length>2)content={role:body.role,style:body.style,requirements:last,closingTopic:last}
+   }
   }
   instruction+='当前是第'+x.round+'题，共'+x.total+'题。'+(end?'这是收尾题，若有 closingTopic，仅围绕这个主题在所选岗位的业务场景提问。':'')
     +'按 requirements 顺序考察。alreadyAsked 是已经考完的问题，切换到还没考的要求，避免在同一问题上反复追问。'
+ }
+ if(!judging&&!cv&&x.voiceTask){
+  if(content.closingTopic)instruction='提一个中文面试问题，只考 closingTopic。结合岗位，设置一个真实具体的场景。输出 {"nextQuestion":"问题？"}。'
+  instruction+='这是一次普通话语音面试。只说一个能自然说出口的短问题，约20到45个字。题干里明确指定的数字必须保留。多用“怎么”“为什么”，少用“如何”。可以先简短承接对方的判断再问一件事。不要说“候选人”、不要列举、不要使用括号、编号或“请详细阐述”。不要复述个人信息、具体机构、文件名、联系方式等敏感内容。'
  }
  const messages=[{role:'system',content:scope+instruction},{role:'user',content:JSON.stringify(content)}]
  const capacity=judging?1024:cv?640:240
@@ -125,10 +136,14 @@ export default {
   if(req.method==='GET'&&path==='/health')return reply({ok:true,model:MODEL})
   if(!origins.has(origin))return reply({error:'请从课程页打开面试。'},403)
   headers['access-control-allow-origin']=origin
-  if(path!=='/api/turn'&&path!=='/api/resume')return reply({error:'接口不存在'},404)
+  const asr=path==='/api/listen',tts=path==='/api/speak'
+  if(!asr&&!tts&&path!=='/api/turn'&&path!=='/api/resume')return reply({error:'接口不存在'},404)
   if(req.method==='OPTIONS')return new Response(null,{status:204,headers:{...headers,'access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'Content-Type','access-control-max-age':'3600'}})
-  if(req.method!=='POST'||!/^application\/json\b/i.test(req.headers.get('content-type')||''))return reply({error:'请使用课程中的提交按钮。'},400)
-  if(!(await env.PER_VISITOR.limit({key:req.headers.get('cf-connecting-ip')||'unknown'})).success)return reply({error:'提交较频繁，请稍等一分钟后重试。'},429)
+  if(req.method!=='POST'||!(asr?/^audio\/wav\b/i:/^application\/json\b/i).test(req.headers.get('content-type')||''))return reply({error:'请使用课程中的提交按钮。'},400)
+  if(!(await (asr?env.AUDIO_LIMIT:env.PER_VISITOR).limit({key:req.headers.get('cf-connecting-ip')||'unknown'})).success)return reply({error:'提交较频繁，请稍等一分钟后重试。'},429)
+  if(asr){
+   try{return await listen(req,env,reply)}catch{return reply({error:'转写暂时没有成功，可以重试这一段。'},503)}
+  }
   const over=()=>reply({error:'材料过长，请精简后再试。'},413)
   if(Number(req.headers.get('content-length')||0)>64000)return over()
   let x
@@ -138,6 +153,7 @@ export default {
    x=JSON.parse(new TextDecoder().decode(buf))
    if(!x||typeof x!=='object'||Array.isArray(x))throw Error()
   }catch{return reply({error:'无法读取，请刷新后重试。'},400)}
+  if(tts)return speak(x,headers,reply)
   try{return reply(await run(env,x,path==='/api/resume'))}
   catch(err){
    if(err instanceof Invalid){
