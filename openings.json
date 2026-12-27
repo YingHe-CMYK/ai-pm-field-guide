@@ -10236,5 +10236,127 @@
       "社区"
     ],
     "sourceRun": "red"
+  },
+  {
+    "title": "AI产品经理-抖音生活服务",
+    "company": "字节跳动",
+    "city": "上海",
+    "cities": [
+      "上海"
+    ],
+    "area": "",
+    "salary": "未披露",
+    "exp": "未注明",
+    "edu": "未注明",
+    "role": 4,
+    "needs": [
+      "抖音生活服务场景下AI产品的规划与落地",
+      "推动产品实现从0到1、再到规模化复制"
+    ],
+    "tags": [
+      "数据分析",
+      "用户反馈",
+      "解决方案"
+    ],
+    "url": "https://jobs.bytedance.com/experienced/position/7627117718337308981/detail",
+    "list": "https://jobs.bytedance.com/experienced/position?keywords=AI%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86",
+    "seen": "2026-12-27",
+    "channel": "公司官网",
+    "sourceRun": "byte",
+    "moreCities": false,
+    "ref": "A192746"
+  },
+  {
+    "title": "LLM算法专家-AI应用与创新",
+    "company": "字节跳动",
+    "city": "深圳",
+    "cities": [
+      "深圳"
+    ],
+    "area": "",
+    "salary": "未披露",
+    "exp": "未注明",
+    "edu": "未注明",
+    "role": 23,
+    "needs": [
+      "字节跳动抖音系产品在泛体验、泛质量、泛安全领域下",
+      "跟踪LLM领域的最新研究成果"
+    ],
+    "tags": [
+      "多模态",
+      "Agent",
+      "用户反馈",
+      "强化学习"
+    ],
+    "url": "https://jobs.bytedance.com/experienced/position/7337272492321343795/detail",
+    "list": "https://jobs.bytedance.com/experienced/position?keywords=AI%E5%BA%94%E7%94%A8",
+    "seen": "2026-12-27",
+    "channel": "公司官网",
+    "sourceRun": "byte",
+    "moreCities": false,
+    "ref": "A199569"
+  },
+  {
+    "title": "视频创作Agent产品经理 - AI数据与安全",
+    "company": "字节跳动",
+    "city": "北京",
+    "cities": [
+      "北京",
+      "上海"
+    ],
+    "area": "",
+    "salary": "未披露",
+    "exp": "未注明",
+    "edu": "未注明",
+    "role": 1,
+    "needs": [
+      "团队由产品经理、数据工程、数据运营等跨职能人才组成",
+      "我们既是帮助模型技术迭代的一线贡献者"
+    ],
+    "tags": [
+      "Agent",
+      "工具调用",
+      "数据质量",
+      "用户体验"
+    ],
+    "url": "https://jobs.bytedance.com/experienced/position/7715070060132043013/detail",
+    "list": "https://jobs.bytedance.com/experienced/position?keywords=AI%E6%95%B0%E6%8D%AE",
+    "seen": "2026-12-27",
+    "channel": "公司官网",
+    "sourceRun": "byte",
+    "moreCities": false,
+    "ref": "A64993A"
+  },
+  {
+    "title": "模型训练产品经理 - AI数据与安全",
+    "company": "字节跳动",
+    "city": "北京",
+    "cities": [
+      "北京"
+    ],
+    "area": "",
+    "salary": "未披露",
+    "exp": "未注明",
+    "edu": "未注明",
+    "role": 6,
+    "needs": [
+      "团队由产品经理、数据工程、数据运营等跨职能人才组成",
+      "我们既是帮助模型技术迭代的一线贡献者"
+    ],
+    "tags": [
+      "工作流",
+      "Agent",
+      "模型训练",
+      "评测体系",
+      "数据质量",
+      "用户体验"
+    ],
+    "url": "https://jobs.bytedance.com/experienced/position/7712059629162957061/detail",
+    "list": "https://jobs.bytedance.com/experienced/position?keywords=AI%E6%95%B0%E6%8D%AE",
+    "seen": "2026-12-27",
+    "channel": "公司官网",
+    "sourceRun": "byte",
+    "moreCities": false,
+    "ref": "A163930A"
   }
 ]
