@@ -1,3 +1,4 @@
+import {makeCoach} from './coach.mjs'
 import {listen,speak} from './speech.mjs'
 import {liveStatus,startLive} from './live.mjs'
 // Dedicated to the course. Never log or store questions, candidate answers, CVs, IPs or model output.
@@ -158,7 +159,7 @@ export default {
   if(!origins.has(origin))return reply({error:'请从课程页打开面试。'},403)
   headers['access-control-allow-origin']=origin
   const asr=path==='/api/listen',tts=path==='/api/speak',live=path==='/api/live'
-  if(!asr&&!tts&&!live&&path!=='/api/turn'&&path!=='/api/resume')return reply({error:'接口不存在'},404)
+  if(!asr&&!tts&&!live&&path!=='/api/turn'&&path!=='/api/resume'&&path!=='/api/coach')return reply({error:'接口不存在'},404)
   if(req.method==='OPTIONS')return new Response(null,{status:204,headers:{...headers,'access-control-allow-methods':live?'GET, POST, OPTIONS':'POST, OPTIONS','access-control-allow-headers':'Content-Type','access-control-max-age':'3600'}})
   if(live&&req.method==='GET')return reply(liveStatus(req,env))
   if(req.method!=='POST'||!(asr?/^audio\/wav\b/i:/^application\/json\b/i).test(req.headers.get('content-type')||''))return reply({error:'请使用课程中的提交按钮。'},400)
@@ -179,7 +180,7 @@ export default {
    if(!x||typeof x!=='object'||Array.isArray(x))throw Error()
   }catch{return reply({error:'无法读取，请刷新后重试。'},400)}
   if(tts)return speak(x,headers,reply)
-  try{return reply(await run(env,x,path==='/api/resume'))}
+  try{if(path==='/api/coach')return await makeCoach(env,x,reply,MODEL);return reply(await run(env,x,path==='/api/resume'))}
   catch(err){
    if(err instanceof Invalid){
     if(err.message==='input')return reply({error:'请填写本题的作答内容。'},400)
