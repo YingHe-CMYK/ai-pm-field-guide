@@ -8,7 +8,7 @@ function spoken(x){
 }
 export async function speak(x,headers,reply){
  if(typeof x.text!=='string'||x.text.length>420||!x.text.trim())return reply({error:'请改用设备语音播放这道题。'},400)
- const text=spoken(x.text),voice=x.voice==='female'?'zh-CN-XiaoxiaoNeural':'zh-CN-YunxiNeural'
+ const text=spoken(x.text.replace(/\x60{3}[\s\S]*$/,'').replace(/([?？])[”"」}]+$/,'$1')),voice=x.voice==='female'?'zh-CN-XiaoxiaoNeural':'zh-CN-YunxiNeural'
  try{
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),14500)
   try{

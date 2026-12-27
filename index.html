@@ -910,6 +910,9 @@ aside .logo b{letter-spacing:.1px}
 #examiner .vcSetup .vcPick{line-height:1.55}
 #examiner .xeActions .vcStarts{margin-top:12px}
 #examiner .xeActions .vcStarts .primary svg{flex-shrink:0}
+
+#examiner .vcCaptionOption{padding:13px 0 0;border-top:1px solid #dce3ee}
+#examiner .vcCaptionOption small{display:block;font-size:13px;line-height:1.6;color:#55647d;margin:5px 0}
 #examiner .vrReview{margin-bottom:22px;overflow-wrap:anywhere;--vr-ink:#152331;--vr-blue:#244abe}
 #examiner .vrStats{display:flex;align-items:flex-start;flex-wrap:wrap;gap:12px 0}
 #examiner .vrStats div{padding-inline:clamp(15px,2vw,34px);border-inline-start:1px solid var(--xe-line)}
@@ -2247,6 +2250,51 @@ function jobMatch(jd,resume,roleIndex){
   }).sort((a,b)=>b.score-a.score||a.index-b.index).slice(0,2).map(({index,title})=>({index,title}))
   return {lines,suggest}
 }
+// Opt-in recognition in browsers that expose the Web Speech API.
+// Hold a short-lived PCM fallback in memory, never send a successful turn twice.
+const PMCaptions=(()=>{
+ const Engine=window.SpeechRecognition||window.webkitSpeechRecognition
+ function setting(on){
+  if(!Engine)return ''
+  return `<div class="vcCaptionOption"><label class="vcCheck"><input type="checkbox" id="vcCaptions" ${on?'checked':''}>浏览器实时字幕</label>
+   <small>边说边显示，浏览器可能将语音交给其识别服务。若不可用，自动切回课程转写。</small></div>`
+ }
+ function start(track,onText,onFail){
+  if(!Engine)return null
+  let engine,closed=false,dictated='',final=false,last=0
+  function stop(){
+   if(closed)return
+   closed=true
+   if(engine){
+    engine.onresult=null;engine.onerror=null;engine.onend=null
+    try{engine.abort()}catch{}
+   }
+  }
+  const fail=()=>{if(!closed){stop();onFail()}}
+  try{
+   engine=new Engine()
+   engine.lang='zh-CN';engine.continuous=true;engine.interimResults=true;engine.maxAlternatives=1
+   engine.onresult=ev=>{
+    if(closed)return
+    const list=Array.from(ev.results)
+    dictated=list.map(r=>r[0]?.transcript||'').join('').trim()
+    final=list.length>0&&list.every(r=>r.isFinal)
+    last=performance.now()
+    if(dictated)onText(dictated)
+   }
+   engine.onerror=fail
+   engine.onend=()=>{if(!final)fail()}
+   engine.start(track)
+  }catch{stop();return null}
+  return {stop,take(lastVoice){
+   // Prefer full audio transcription to dropping the last words of an unfinished turn.
+   const text=final&&last>=lastVoice-1250?dictated:''
+   stop()
+   return text
+  }}
+ }
+ return {setting,start,available:!!Engine}
+})()
 // Conversation audio is held in RAM only. No microphone is acquired on load or restore.
 const PMVoice=(()=>{
  const api=PMModel.api,$=id=>document.getElementById(id),panel=()=>$('xeVoice')
@@ -2254,6 +2302,39 @@ const PMVoice=(()=>{
  const button=(cmd,label,symbol,kind='')=>`<button type="button" class="xeButton ${kind}" data-vc="${cmd}">${symbol==='mic'?mic:symbol?ico(symbol):''}${label}</button>`
  const pref=()=>{try{return JSON.parse(localStorage.getItem('pm.voice.settings.1')||'{}')||{}}catch{return {}}}
  const options=pref()
+ let caption=null,held=[],latestVoice=0
+ const captions=()=>PMCaptions.setting(options.captions===true)
+ function cancelCaption(){
+  caption?.stop();caption=null;held=[];latestVoice=0
+ }
+ function dropCaption(){
+  caption?.stop();caption=null
+  pending.push(...held);held=[]
+  if(!active())return
+  updateDraft(current.s.draft)
+  if($('vcNote'))$('vcNote').textContent='实时字幕不可用，已切回在线转写。'
+  pump()
+ }
+ function commitCaption(){
+  if(!caption)return
+  const text=caption.take(latestVoice)
+  if(!text||!held.length)return dropCaption()
+  const sec=held.reduce((n,v)=>n+v.sec,0)
+  cancelCaption()
+  append(text,sec)
+ }
+ function startCaption(){
+  if(!options.captions||!PMCaptions.available)return
+  const original=current.s.draft
+  caption=PMCaptions.start(stream.getAudioTracks()[0],partial=>{
+   if(!active()||!$('xeAnswer'))return
+   const el=$('xeAnswer')
+   el.value=(original+partial).slice(0,2400)
+   $('xeLength').textContent=el.value.length+' / 2400 字'
+   el.scrollTop=el.scrollHeight
+   if($('vcStatus'))$('vcStatus').textContent='正在听 · 实时字幕'
+  },dropCaption)
+ }
  if(!['female','male','device'].includes(options.voice))options.voice='male'
  options.auto=options.auto!==false
  function remember(){try{localStorage.setItem('pm.voice.settings.1',JSON.stringify(options))}catch{}}
@@ -2265,11 +2346,11 @@ const PMVoice=(()=>{
     <label class="vcCheck"><input type="checkbox" id="vcAuto" ${options.auto?'checked':''}>停顿后自动提交回答</label>
    </div>`
  }
- const consent=()=>`<div class="xeConsent vcConsent">${ico('lock-keyhole')}<p>点击开始后，岗位资料和问答由 Cloudflare Workers AI 处理。语音模式会申请麦克风权限，回答分段上传转写，本页不保存录音。<span id="vcProvider">${provider()}</span>请先隐去个人和公司敏感信息。</p></div>`
+ const consent=()=>`<div class="xeConsent vcConsent">${ico('lock-keyhole')}<p>点击开始后，岗位资料和问答由 Cloudflare Workers AI 处理。语音模式会申请麦克风权限，默认分段上传转写。本页不保存录音。<span id="vcProvider">${provider()}</span>请先隐去个人和公司敏感信息。</p></div>`
  const provider=()=>options.voice==='device'?'设备语音由浏览器提供。':'万象数据仅接收提问文字用于配音。'
  let current=null,ctx=null,stream=null,pipe=null,playback=null,sequence=0,attempt=0,sample=false
  let record=null,pending=[],isBusy=false,fault=null,stamp=0,animation=0,deadline=0
- let phase='paused',message='',sub='',auto=false,pre='',paused=false,buffer=null,barLevel=0,hold=false
+ let phase='paused',message='',sub='',auto=false,paused=false,buffer=null,barLevel=0,hold=false
  const active=()=>!!current&&current.s===current.owner()&&!!panel()
  const enabled=on=>stream?.getAudioTracks().forEach(t=>t.enabled=on)
  const supports=()=>!!(navigator.mediaDevices?.getUserMedia&&(window.AudioContext||window.webkitAudioContext))
@@ -2334,7 +2415,7 @@ const PMVoice=(()=>{
   clearTimeout(deadline);barLevel=0
  }
  function wait(){
-  stamp++;stopAudio();release();cancelAnimationFrame(animation)
+  stamp++;cancelCaption();stopAudio();release();cancelAnimationFrame(animation)
   for(const p of pending)p.ctrl?.abort()
   pending=[];fault=null;isBusy=false;record=null;hold=false;buffer=null;current=null;paused=true;sample=false
  }
@@ -2450,6 +2531,7 @@ const PMVoice=(()=>{
   if(!active()||!stream||document.hidden)return
   clearTimeout(deadline);stopAudio();enabled(true);paused=false;hold=false;barLevel=0
   record={pre:[],parts:[],noise:.002,voiced:0,gap:0,heard:false,time:0,started:0,len:0,seconds:0}
+  startCaption()
   status('listening','轮到你了，直接说就好',options.auto?'说完停顿约 3 秒后自动提交。':'说完点击「说完了」，可以先修改转写。')
  }
  function feed(raw,sr){
@@ -2474,7 +2556,7 @@ const PMVoice=(()=>{
    if(!r.parts.length){r.parts=r.pre;r.pre=[]}
    r.parts.push(out);r.len+=dt
   }
-  if(loud){r.gap=0;r.voiced+=dt;r.seconds+=dt}
+  if(loud){latestVoice=performance.now();r.gap=0;r.voiced+=dt;r.seconds+=dt}
   else r.gap+=dt
   if(r.voiced>=.16&&!r.heard){
    r.heard=true;message='正在听你回答';$('vcStatus').textContent=message
@@ -2495,10 +2577,19 @@ const PMVoice=(()=>{
   if(r.voiced>.12){
    const step=r.parts.at(-1).length/16000
    const trim=Math.floor(Math.max(0,r.gap-.23)/step)
-   pending.push({wav:wave(trim?r.parts.slice(0,-trim):r.parts),sec:r.voiced})
+   ;(caption?held:pending).push({wav:wave(trim?r.parts.slice(0,-trim):r.parts),sec:r.voiced})
    pump()
   }
   r.parts=[];r.len=0;r.voiced=0;r.pre=[]
+ }
+ function append(raw,sec){
+    const q=current.q,a=current.s.draft.trim()
+    const t=raw.trim().replace(/问题集合(大模型|提示词|模型版本|知识库)/g,'问题集和$1')
+     .replace(/(门店|小流量|逐步|版本|先做|开展|进行|小范围|小规模)(?:挥度|灰渡)/g,'$1灰度')
+     .replace(/(?:挥度|灰渡)(发布|上线|放量|测试|策略)/g,'灰度$1').replace(/跃拳(访问|调用|操作|查询)/g,'越权$1')
+    q.voice=true;q.voicedTime=(q.voicedTime||0)+sec;q.spokenSeconds=Math.max(1,Math.round(q.voicedTime))
+    updateDraft(a+(a&&!/[，。？、！,.?!]$/.test(a)?'，':'')+t)
+    if(current.s.draft.length>=2400){auto=false;hold=true;release();status('paused','已到回答字数上限','请检查并精简转写，再手动提交。')}
  }
  async function pump(){
   if(isBusy||fault||!pending.length||!active())return
@@ -2510,13 +2601,7 @@ const PMVoice=(()=>{
    if(ref!==stamp||!active())return
    pending.shift()
    if(typeof res.text==='string'&&res.text.trim()){
-    const q=current.q,a=current.s.draft.trim()
-    const t=res.text.trim().replace(/问题集合(大模型|提示词|模型版本|知识库)/g,'问题集和$1')
-     .replace(/(门店|小流量|逐步|版本|先做|开展|进行|小范围|小规模)(?:挥度|灰渡)/g,'$1灰度')
-     .replace(/(?:挥度|灰渡)(发布|上线|放量|测试|策略)/g,'灰度$1').replace(/跃拳(访问|调用|操作|查询)/g,'越权$1')
-    q.voice=true;q.voicedTime=(q.voicedTime||0)+p.sec;q.spokenSeconds=Math.max(1,Math.round(q.voicedTime))
-    updateDraft(a+(a&&!/[，。？、！,.?!]$/.test(a)?'，':'')+t)
-    if(current.s.draft.length>=2400){auto=false;hold=true;release();status('paused','已到回答字数上限','请检查并精简转写，再手动提交。')}
+    append(res.text,p.sec)
    }
   }catch(e){
    if(ref!==stamp||!active())return
@@ -2532,7 +2617,7 @@ const PMVoice=(()=>{
  }
  function complete(automatic){
   if(!active()||phase!=='listening')return
-  enabled(false);flush();record=null;auto=automatic
+  enabled(false);flush();commitCaption();record=null;auto=automatic
   status('processing','正在整理你的回答','转写完成后可以在下方看到文字。')
   if(!pending.length)settle()
  }
@@ -2547,13 +2632,14 @@ const PMVoice=(()=>{
  }
  function pause(reason='',quiet=false){
   if(!current)return
-  paused=true;auto=false;stopAudio();release()
-  if(!quiet)flush()
+  paused=true;auto=false;stopAudio()
+  if(!quiet){flush();commitCaption()}else{cancelCaption();updateDraft(current.s.draft)}
+  release()
   record=null
   if(fault)return
   status(pending.length?'processing':'paused',pending.length?'正在保存转写':'语音已暂停',reason||'麦克风已关闭。可继续说，也可以编辑下方的回答。')
  }
- function leaving(){if(current)reset();else if(sample)reset()}
+ function leaving(){if(current||sample||ctx)reset()}
  function bind(s,owner,save,send,txt,live){
   if(!panel()||!s?.voice||s.complete)return
   const q=s.rounds.at(-1)
@@ -2566,16 +2652,17 @@ const PMVoice=(()=>{
   else status('paused','语音已暂停','点击继续回答或再听一次。麦克风不会自动重启。')
  }
  function unlock(){reset();try{ac()}catch{}}
- function input(){if(active()&&['listening','playing','fetching','connecting'].includes(phase))pause('正在手动修改，请确认后发送。')}
+ function input(){if(caption){cancelCaption();record=null}if(active()&&['listening','playing','fetching','connecting'].includes(phase))pause('正在手动修改，请确认后发送。')}
  function usable(){return !active()||(!fault&&!pending.length&&phase!=='processing')}
  function interrupt(){
   if(!active())return true
-  if((pending.length||fault||record?.voiced>.12)&&!confirm('还有未完成的语音，离开将丢失这部分内容。要继续吗？'))return false
+  if((pending.length||held.length||fault||record?.voiced>.12)&&!confirm('还有未完成的语音，离开将丢失这部分内容。要继续吗？'))return false
   reset();return true
  }
  document.addEventListener('change',e=>{
+  if(e.target.id==='vcCaptions'){options.captions=e.target.checked;remember()}
   if(e.target.id==='vcPick'){leaving();options.voice=e.target.value;remember();if($('vcProvider'))$('vcProvider').textContent=provider();if($('vcSample'))$('vcSample').textContent=''}
-  if(['vcAuto','vcLiveAuto'].includes(e.target.id)){options.auto=e.target.checked;remember();if(!options.auto)auto=false}
+  if(['vcAuto','vcLiveAuto'].includes(e.target.id)){options.auto=e.target.checked;remember();if(!options.auto){auto=false;if(phase==='processing'&&!pending.length&&active())pause()}}
  })
  document.addEventListener('click',e=>{
   const cmd=e.target.closest('[data-vc]')?.dataset.vc
@@ -2588,8 +2675,8 @@ const PMVoice=(()=>{
   if(cmd==='device'){options.voice='device';return open(true)}
   if(cmd==='cut'||cmd==='resume'||cmd==='repeat'){
    if(pending.length)return
-   if(phase==='listening'&&record?.voiced>.12){pause('已保留你的回答，再点一次重播。');return}
-   stopAudio();clearTimeout(deadline);record=null;return open(cmd==='repeat')
+   if(phase==='listening'&&(record?.voiced>.12||held.length)){pause('已保留你的回答，再点一次重播。');return}
+   cancelCaption();stopAudio();clearTimeout(deadline);record=null;return open(cmd==='repeat')
   }
   if(cmd==='retry'||cmd==='discard'){
    if(cmd==='discard')pending.shift()
@@ -2600,7 +2687,7 @@ const PMVoice=(()=>{
  })
  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(current&&!fault)pause('你离开了面试窗口，已关闭麦克风。最后一段未转写的声音已丢弃。',true);if(sample)reset()}})
  window.addEventListener('pagehide',reset)
- return {wait,config,consent,mic,canvas,bind,leaving,reset,unlock,input,interrupt,usable,supports}
+ return {wait,config,captions,consent,mic,canvas,bind,leaving,reset,unlock,input,interrupt,usable,supports}
 })()
 // Summarize only evidence already stored in this interview. No network or fresh ratings.
 const PMVoiceReport=(()=>{
@@ -2890,6 +2977,7 @@ const PMExam = (() => {
     <div class="xeActions">
       <fieldset><legend>面试风格</legend><div class="xeOptions">${styles.map((x,i)=>`<label><input type="radio" name="exstyle" data-xf="style" value="${i}" ${p.style===i?'checked':''}><span>${x}</span></label>`).join('')}</div></fieldset>
       <fieldset><legend>面试轮数 <small>含追问</small></legend><div class="xeOptions">${[3,5,8].map(n=>`<label><input type="radio" name="exrounds" data-xf="total" value="${n}" ${p.total===n?'checked':''}><span>${n} 轮</span></label>`).join('')}</div></fieldset>
+      ${PMVoice.captions()}
       ${PMVoice.consent()}
       <div class="vcStarts"><button type="button" data-ex="voice" class="xeButton primary">${PMVoice.mic}开始语音面试</button>
       ${invoke('ai','文字面试','','messages-square')}</div>
