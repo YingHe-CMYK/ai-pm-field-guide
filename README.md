@@ -17,15 +17,23 @@ GitHub Pages 从 main 分支根目录发布。HTML 已内置课程正文、样�
 - 单题精练和随课弹题可直接提交评分、继续追问。网络异常时保留草稿，重试成功后再记分。旧版记录不会自动上传。
 - [单题精练](https://yinghe-cmyk.github.io/ai-pm-field-guide/#interview/0)、[简历](https://yinghe-cmyk.github.io/ai-pm-field-guide/#interview/1)和[作品集](https://yinghe-cmyk.github.io/ai-pm-field-guide/#interview/2)支持具体问题重练、版本对照和准备答辩。求职草稿在当前浏览器单独保存，不随课程备份导出，可在求职页底部清理。
 
-## 普通话语音面试
+## 实时语音面试
 
-进入 [AI 面试官](https://yinghe-cmyk.github.io/ai-pm-field-guide/#interview/5)，选择岗位、轮数和声音。可先试听云希或晓晓，再点「开始语音面试」并允许麦克风。建议戴耳机，在安静环境中使用。
+进入 [AI 面试官](https://yinghe-cmyk.github.io/ai-pm-field-guide/#interview/5)，选好岗位和轮数，在「实时语音」下确认练习材料与年龄要求，点击「开始实时面试」，允许麦克风即可。建议佩戴耳机。面试官说话时直接开口就能打断。可静音、转文字或结束并查看复盘。切到后台或离开面试页时自动断开，重新连接时以已转写文字恢复进度。未完成转写的声音无法恢复。
+
+- 使用 [Gemini Live 1 的 WebRTC 接口](https://aistudio.google.com/docs/live-api/live-interactions#webrtc)双向传输语音。评分在后台执行。接话目标为 1–2 秒，页面根据本机采集和播放信号估算每次延时，网络和环境会影响结果。
+- 此入口面向 18 岁及以上职业学习者。Google 接收语音及本次岗位材料。免费服务可能将内容用于人工审核和模型改进。仅使用匿名、虚构练习材料，不要提供个人信息或机密。详见 [Gemini 条款](https://aistudio.google.com/docs/terms) 和 [支持地区](https://aistudio.google.com/docs/available-regions)。中国大陆等不支持此服务的地区仍可使用文字和分段语音。
+- 站长须将未绑定结算的课程专用免费项目密钥存为 Worker Secret `GEMINI_API_KEY`。密钥不可提交至仓库。浏览器仅在内存使用本场短期凭据。全站每个 UTC 自然日最多发起 60 次会话申请，Google 另有免费额度和并发限制。未配置、区域不支持或连接失败时页面会明确提示，不自动切换通话方式。
+
+## 分段语音面试
+
+进入 [AI 面试官](https://yinghe-cmyk.github.io/ai-pm-field-guide/#interview/5)，选择岗位与轮数。展开「分段语音设置」可试听云希或晓晓，再点「分段语音面试」并允许麦克风。建议戴耳机，在安静环境中使用。
 
 - 面试官播完会打开麦克风。说完停顿约 3 秒自动提交，转写、生成下一题和合成语音需要网络处理时间。点击「直接回答」可以打断播报。
 - 想先核对转写就关掉「停顿后自动提交」。点「说完了」后可以修改、续答或手动发送。可随时暂停、重听或切换到文字。离开面试页关闭麦克风，尚未完成转写的片段可能丢失。
 - 部分浏览器可开启「浏览器实时字幕」，边说边看文字。其识别服务可能接收录音。无法获得完整识别时，自动改为课程默认的云端分段转写。
 - 报告包括问题和追问、提交的原答、五维评分、改答、逐题复练与时长。可复制、打印或下载 Markdown。识别可能错漏，尤其是数字和缩写，报告依据提交的文字，未对声音与口音评分。
-- 语音模式将回答分段送到 Cloudflare Workers AI 的 [Whisper](https://developers.cloudflare.com/workers-ai/models/whisper-large-v3-turbo/) 转写。课程前后端不持久保存原始录音。在线合成使用 [万象数据文字转语音](https://api.vsaa.cn/detail/115)，只发送面试官要说的文字和音色等参数，问题可能涉及你提供的背景，请先脱敏。选择设备中文语音时由系统或浏览器提供合成服务，音色因设备而异。
+- 分段语音模式将回答分段送到 Cloudflare Workers AI 的 [Whisper](https://developers.cloudflare.com/workers-ai/models/whisper-large-v3-turbo/) 转写。课程前后端不持久保存原始录音。在线合成使用 [万象数据文字转语音](https://api.vsaa.cn/detail/115)，只发送面试官要说的文字和音色等参数，问题可能涉及你提供的背景，请先脱敏。选择设备中文语音时由系统或浏览器提供合成服务，音色因设备而异。
 
 ## 互动实验室
 

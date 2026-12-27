@@ -973,7 +973,99 @@ aside .logo b{letter-spacing:.1px}
  #vrPaper h3{font-size:12pt}
  #vrPaper p,#vrPaper blockquote{white-space:pre-wrap;orphans:3;widows:3;font:inherit;margin:.45em 0;color:inherit}
  #vrPaper blockquote{border-inline-start:2pt solid #8892a4;padding-inline-start:10pt}
-}</style></head><body><!--ISC License
+}
+/* Live interview: visually distinct from the editable, turn-by-turn practice. */
+#examiner [hidden]{display:none!important}
+#examiner .rtInvite{margin-top:20px;border:1px solid #cfdbfa;padding:18px 20px 14px;border-radius:17px;background:linear-gradient(123deg,#f1f6ff,#fbfdff 76%);box-shadow:0 4px 18px #14397405}
+#examiner .rtTag,#examiner .rtChoice,#examiner .rtConsent,#examiner .rtLine,#examiner .rtButtons,#examiner .rtTop{display:flex;align-items:center;gap:10px}
+#examiner .rtTag b{font-size:19px;letter-spacing:-.4px;color:#11264e}
+#examiner .rtTag small{margin-left:auto;font-weight:600;color:#4264a7;font-size:13px}
+#examiner .rtGlyph{border-radius:10px;width:33px;height:33px;display:flex;gap:2px;align-items:center;justify-content:center;background:linear-gradient(160deg,#3979ff,#213bc9);box-shadow:inset 0 1px 1px #ffffff75,0 3px 9px #214dc22d}
+#examiner .rtGlyph i{width:2px;height:7px;border-radius:3px;background:#effaff}
+#examiner .rtGlyph i:nth-child(2n){height:13px}
+#examiner .rtGlyph i:nth-child(3){height:21px}
+#examiner .rtInvite p,#examiner .rtAlt>p{color:#384762;font-size:15px;line-height:1.7;margin:10px 0 13px}
+#examiner .rtChoice{margin-bottom:13px}
+#examiner .rtChoice label{cursor:pointer;padding:6px 13px 6px 10px;display:flex;align-items:center;gap:6px;border:1px solid #dbe3f1;background:white;border-radius:99px;font-size:14px;color:#314360}
+#examiner .rtChoice label:has(:checked){border-color:#6993ff;color:#1447bb}
+#examiner .rtChoice input,#examiner .rtConsent input{width:15px;height:15px;margin:0;flex-shrink:0;accent-color:#2454db}
+#examiner .rtConsent{align-items:flex-start;color:#374967;gap:8px;cursor:pointer;font-size:14px;line-height:1.65}
+#examiner .rtConsent input{margin-top:4px;width:17px;height:17px}
+#examiner .rtTerms{font-size:13px;display:block;line-height:1.65;color:#525f77;margin:6px 0 13px 25px}
+#examiner .rtTerms a,#examiner #rtCheck button{color:#2050bb;text-decoration:underline;text-underline-offset:3px;font-size:inherit}
+#examiner #rtCheck button{background:none;padding:0;border:0}
+#examiner .rtInvite .xeButton{font-size:16px;width:100%;border:0;background:#1649d7;border-radius:11px;min-height:47px;color:#fff;box-shadow:0 3px 8px #1841af16}
+#examiner .rtInvite .xeButton .ico{color:#fff}
+#examiner .rtInvite .xeButton:hover{background:#1539b8}
+#examiner .rtInvite .xeButton:disabled{background:#dbe4f4;color:#516683;opacity:1;cursor:not-allowed;box-shadow:none}
+#examiner .rtInvite .xeButton:disabled .ico{color:inherit}
+#examiner #rtCheck{font-size:13px;text-align:center;line-height:1.65;color:#4a5a76;margin-top:9px}
+#examiner #rtCheck.rtBad{color:#874322}
+#examiner .rtAlt{padding-top:22px;border-top:1px solid var(--xe-line)}
+#examiner .rtAlt h3{font-size:17px}
+#examiner .rtAlt details{padding:8px 0}
+#examiner .rtAlt .vcSetup{border:0;margin:0;padding:0}
+#examiner .rtAlt .vcPick>button{border:1px solid #c7d2ed;padding:6px 10px}
+#examiner .rtAlt .vcConsent{margin:12px 0 16px}
+#examiner .rtAlt .vcStarts{grid-template-columns:1.3fr 1fr}
+#examiner .rtAlt .vcStarts .xeButton{font-size:14px;gap:6px}
+#rtRoom{scroll-margin-top:88px;--talk:#2858e1}
+#rtRoom[data-mode=you],#rtRoom[data-mode=listen]{--talk:#087d71}
+#rtRoom[data-mode=error],#rtRoom[data-mode=mute]{--talk:#936020}
+#examiner .rtTop{justify-content:space-between;border-bottom:1px solid var(--xe-line);padding:22px clamp(18px,3vw,38px);background:#fff}
+#examiner .rtTop h2{font-size:clamp(18px,2vw,25px);letter-spacing:-.025em;overflow-wrap:anywhere}
+#examiner .rtLine{font-size:12px;font-weight:720;letter-spacing:.08em;gap:8px;color:var(--talk);margin-bottom:7px}
+#examiner .rtLine i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 9%,transparent)}
+#rtTimer{font-variant-numeric:tabular-nums;color:#63718e;font-weight:550;margin-left:4px}
+#examiner .rtTurns{text-align:right;flex-shrink:0;display:grid;gap:4px}
+#examiner .rtCall{text-align:center;background:radial-gradient(ellipse 60% 70% at 50% 25%,#e8f1ff,transparent),linear-gradient(#fbfcff,#fff);padding:21px 12px 25px}
+#examiner .rtMeter{height:82px;display:flex;align-items:center;justify-content:center;gap:clamp(2px,.43vw,6px);color:var(--talk)}
+#examiner .rtMeter i{display:block;background:currentColor;width:clamp(3px,.42vw,5px);border-radius:8px;height:5px}
+#rtState{display:block;letter-spacing:-.02em;font-weight:710;font-size:clamp(22px,2.1vw,29px);color:#121f38;margin:4px 0}
+#examiner #rtTip{font-size:15px;color:#425778}
+#rtLatency{display:inline-flex;font-variant-numeric:tabular-nums;font-size:13px;line-height:1.5;padding:4px 11px;margin-top:12px;border-radius:6px;background:#f3f6fb;color:#526483}
+#examiner .rtTalk,#examiner #rtPast{margin:0 clamp(16px,3.3vw,42px)}
+#examiner .rtTalk{border:1px solid #e0e6ef;border-radius:16px;overflow:hidden}
+#examiner .rtTalk>div{padding:17px 22px;display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:baseline}
+#examiner .rtTalk>div:first-child{background:#f7faff;border-bottom:1px solid #e4eaf3}
+#examiner .rtTalk span{color:#2651ba;font-size:14px;font-weight:630}
+#examiner .rtTalk>div+div span{color:#087667}
+#examiner .rtTalk h3,#examiner .rtTalk p{font-size:clamp(16px,1.5vw,19px);line-height:1.7;overflow-wrap:anywhere}
+#examiner .rtTalk p{font-size:16px;color:#293850;max-height:11em;overflow:auto}
+#examiner .rtButtons{justify-content:center;flex-wrap:wrap;padding:24px 12px 30px}
+#examiner .rtButtons .xeButton{font-size:15px;min-height:46px;padding-inline:18px}
+#examiner .rtButtons .rtEnd{background:#fff3f0;color:#a42d1e;border-color:#f5d9d2}
+#examiner #rtPast{border-top:1px solid var(--xe-line);padding:20px 0}
+#rtLog article+article{border-top:1px dashed #d6e0ed;margin-top:14px;padding-top:14px}
+#examiner #rtLog p{margin:6px 0;font-size:15px;color:#3e4b62;overflow-wrap:anywhere}
+#examiner .rtRecap{padding:15px 20px;border:1px solid #e2e8f4;border-radius:14px;margin-block:18px}
+#examiner .rtRecap p{font-size:16px;font-weight:620;color:#1c50ce;margin:6px 0}
+@media(max-width:580px){
+ #examiner .rtInvite{padding:15px 13px 12px}
+ #examiner .rtTerms{margin-left:0}
+ #examiner .rtTalk>div{grid-template-columns:1fr;gap:5px;padding:14px 15px}
+ #examiner .rtTop{padding:15px}
+ #examiner .rtLine{font-size:11px;letter-spacing:.03em}
+ #examiner .rtCall{padding:12px 12px 19px}
+ #examiner .rtMeter{height:67px}
+ #examiner .rtButtons{gap:6px;padding:18px 8px}
+ #examiner .rtButtons .xeButton{font-size:14px;padding:10px;gap:5px}
+ #examiner .rtChoice label{font-size:13px}
+ #examiner .rtTag small{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#examiner .rtMeter i{height:6px!important}}
+#examiner .rtFormat{margin-top:24px;padding-top:18px;border-top:1px solid var(--xe-line)}
+#examiner .xeActions:has(.rtInvite){background:white;padding:clamp(18px,2.1vw,29px)}
+#examiner .xeActions .rtInvite{margin:0 0 22px}
+#examiner .rtTerms a{white-space:nowrap}
+#examiner .rtAlt{padding-top:17px}
+#examiner .rtAlt .vcConsent{background:#f7f9fc;padding:10px 12px}
+#examiner .rtAlt .vcConsent p{font-size:13px}
+#examiner .rtAlt p{margin-bottom:4px}
+#examiner .rtAlt .vcConsent p{margin:0}
+#examiner .xeSetup:has(.rtInvite){grid-template-columns:minmax(0,1.12fr) minmax(365px,1fr)}
+@media(max-width:1020px){#examiner .xeSetup:has(.rtInvite){grid-template-columns:1fr}#examiner .xeActions:has(.rtInvite){border:0;padding-top:0}#examiner .rtFormat{margin-top:16px;display:flex;gap:16px}#examiner .rtFormat fieldset{flex:1;margin-bottom:0;min-width:0}}
+@media(max-width:680px){#examiner .rtFormat{display:block}#examiner .rtFormat fieldset+fieldset{margin-top:15px}#examiner .rtAlt .vcStarts .xeButton{font-size:13px}}</style></head><body><!--ISC License
 
 Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2023 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2025.
 
@@ -2346,8 +2438,8 @@ const PMVoice=(()=>{
     <label class="vcCheck"><input type="checkbox" id="vcAuto" ${options.auto?'checked':''}>停顿后自动提交回答</label>
    </div>`
  }
- const consent=()=>`<div class="xeConsent vcConsent">${ico('lock-keyhole')}<p>点击开始后，岗位资料和问答由 Cloudflare Workers AI 处理。语音模式会申请麦克风权限，默认分段上传转写。本页不保存录音。<span id="vcProvider">${provider()}</span>请先隐去个人和公司敏感信息。</p></div>`
- const provider=()=>options.voice==='device'?'设备语音由浏览器提供。':'万象数据仅接收提问文字用于配音。'
+ const consent=()=>`<div class="xeConsent vcConsent">${ico('lock-keyhole')}<p>文字和分段语音由 Cloudflare 处理。分段语音会上传录音转写。<span id="vcProvider">${provider()}</span>请先隐去个人和公司敏感信息。</p></div>`
+ const provider=()=>options.voice==='device'?'设备语音由浏览器提供。':'万象数据接收问题文字配音。'
  let current=null,ctx=null,stream=null,pipe=null,playback=null,sequence=0,attempt=0,sample=false
  let record=null,pending=[],isBusy=false,fault=null,stamp=0,animation=0,deadline=0
  let phase='paused',message='',sub='',auto=false,paused=false,buffer=null,barLevel=0,hold=false
@@ -2873,6 +2965,361 @@ const PMVoiceReport=(()=>{
  })
  return {view}
 })()
+// Gemini Live 1. Only a short-lived credential for this interaction reaches the browser.
+// The media tracks run directly between the browser and Gemini. No recorded audio blobs.
+const PMRT=(()=>{
+ const $=id=>document.getElementById(id),url=PMModel.api+'live',e=esc
+ const set=(id,text)=>{const el=$(id);if(el&&el.textContent!==text)el.textContent=text}
+ const clock=()=>performance.now()
+ let run=null, probe=0
+ function setup(){
+  return `<section class="rtInvite" id="rtInvite">
+    <div class="rtTag"><span class="rtGlyph" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>实时语音</b><small>Gemini Live 1</small></div>
+    <p>直接开口回答，面试官说话时也能随时打断。</p>
+    <div class="rtChoice" role="group" aria-label="实时面试官声音"><label><input name="rtVoice" type="radio" value="male" checked><span>沉稳男声</span></label><label><input name="rtVoice" type="radio" value="female"><span>清晰女声</span></label></div>
+    <label class="rtConsent"><input type="checkbox" id="rtAgree"><span>我已满 18 岁，仅用匿名练习材料，同意将语音和面试资料交给 Google，并由 Cloudflare 处理文字评分。</span></label>
+    <small class="rtTerms">免费服务可能将内容用于人工审核及模型改进。请勿提供个人信息或保密资料。<a target="_blank" rel="noopener noreferrer" href="https://aistudio.google.com/docs/terms">了解条款 ↗</a></small>
+    <button data-ex="rt" class="xeButton primary" type="button" disabled>${PMVoice.mic}开始实时面试</button>
+    <div id="rtCheck" role="status">正在检查实时语音服务…</div></section>`
+ }
+ async function check(){
+  const el=$('rtCheck'),btn=document.querySelector('#rtInvite [data-ex=rt]')
+  if(!el||!btn)return
+  btn.disabled=true
+  const id=++probe,ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),9000)
+  const fail=msg=>{
+   if(id!==probe||!el.isConnected)return
+   el.innerHTML=e(msg)+' <button type="button" data-ex="rtCheck">重新检查</button>'
+   btn.disabled=true;el.classList.add('rtBad')
+  }
+  try{
+   if(!navigator.mediaDevices?.getUserMedia||!window.RTCPeerConnection||!(window.AudioContext||window.webkitAudioContext))
+    return fail('当前浏览器不支持通话。请用新版 Chrome 或 Safari 打开。')
+   el.textContent='正在检查实时语音服务…'
+   const res=await fetch(url,{credentials:'omit',signal:ctrl.signal,referrerPolicy:'no-referrer',cache:'no-store'}),x=await res.json()
+   if(id!==probe||!el.isConnected)return
+   if(!res.ok||!x.available)return fail(x.reason||x.error||'实时语音暂不可用。')
+   btn.disabled=false;el.classList.remove('rtBad');el.textContent='建议戴耳机，通话时请保持本页在前台。'
+  }catch{fail('实时服务检查失败，请检查网络。')}finally{clearTimeout(t)}
+ }
+ function room(s,role,style){
+  const done=s.rounds.filter(x=>x.a),n=Math.min(s.p.total,done.length+1)
+  return `<section id="rtRoom" class="xeFrame" data-mode="wait">
+   <div class="rtTop"><div><div class="rtLine"><i></i>GEMINI LIVE 1<span id="rtTimer">00:00</span></div><h2>${e(role)}</h2></div><div class="rtTurns"><b id="rtCount">第 ${n} / ${s.p.total} 轮</b><small>${e(style)}</small></div></div>
+   <div class="rtCall">
+    <div class="rtMeter" aria-hidden="true">${Array.from({length:49},(_,i)=>' <i style="--x:'+i+'"></i>').join('')}</div>
+    <strong id="rtState" role="status">已暂停</strong>
+    <p id="rtTip">选择重新连接，继续本场面试。</p>
+    <span id="rtLatency" title="按本机音频信号估算，从你最后的语音到面试官开始出声。包含网络和停顿判断，不含外接设备额外延时。">接话用时 · 等待首次追问</span>
+   </div>
+   <div class="rtTalk">
+    <div><span>面试官</span><h3 id="rtQ">${e(s.rounds.at(-1)?.a===null?s.rounds.at(-1).q:'等待提问…')}</h3></div>
+    <div><span>你的回答</span><p id="rtA">${e(s.draft||'说话后，这里会显示实时转写。')}</p></div>
+   </div>
+   <div class="rtButtons"><button type="button" id="rtMute" class="xeButton" data-ex="rtMute" hidden>${PMVoice.mic}麦克风开启</button><button class="xeButton primary" type="button" data-ex="rtResume" id="rtResume">重新连接</button>
+    <button class="xeButton" type="button" data-ex="rtText" id="rtText">改用文字</button><button class="xeButton rtEnd" type="button" data-ex="rtEnd" id="rtEnd">${s.rounds.length?'结束面试':'返回设置'}</button></div>
+   <details id="rtPast" ${done.length?'':'hidden'}><summary>本场对话记录</summary><div id="rtLog">${done.map(logRow).join('')}</div></details></section>`
+ }
+ const logRow=(q,i)=>`<article><b>${i+1}　${e(q.q)}</b><p>${e(q.a)}</p></article>`
+ function status(mode,label,hint){
+  if(!$('rtRoom'))return
+  $('rtRoom').dataset.mode=mode
+  set('rtState',label);set('rtTip',hint)
+ }
+ function stop(msg){
+  const r=run
+  if(!r)return
+  run=null
+  r.ctrl.abort();cancelAnimationFrame(r.raf)
+  for(const k of ['watch','idle','restore','finish','stall','fuse','lag','rearm','silence'])clearTimeout(r[k])
+  if(r.dc?.readyState==='open')try{r.dc.send('{"event_type":"interaction.complete"}')}catch{}
+  r.stream?.getTracks().forEach(t=>t.stop());r.pc?.close()
+  if(r.el){r.el.pause();r.el.srcObject=null}
+  r.ctx?.close().catch(()=>{})
+  if($('rtMute')){$('rtMute').hidden=true;$('rtResume').hidden=false}
+  if(msg){status('error','通话已暂停',msg);r.save()}
+ }
+ function mute(){
+  const r=run
+  if(!r?.stream||!r.ready)return
+  r.muted=!r.muted;r.stream.getAudioTracks().forEach(t=>t.enabled=!r.muted)
+  $('rtMute').setAttribute('aria-pressed',String(r.muted))
+  $('rtMute').innerHTML=PMVoice.mic+(r.muted?'取消静音':'麦克风开启')
+  display(r)
+ }
+ function display(r){
+  if(run!==r||!r.ready)return
+  if(r.muted)return status('mute','已静音','对方听不到你的声音。点击「取消静音」继续。')
+  if(r.speaking)return status('you',r.cut?'已打断，请继续':'正在听你说','不必点击发送，正常停顿即可。')
+  if(r.loud&&!r.cut)return status('ai','面试官正在说话','随时开口打断，麦克风保持开启。')
+  if(r.pending)return status('wait','正在接话','可以继续补充。')
+  status('listen','轮到你了','直接开口回答，随时可以补充。')
+ }
+ function meter(c,stream){
+  const node=c.createAnalyser(),data=new Float32Array(1024)
+  node.fftSize=data.length;c.createMediaStreamSource(stream).connect(node)
+  return {node,read(){node.getFloatTimeDomainData(data);let sum=0;for(let v of data)sum+=v*v;return Math.sqrt(sum/data.length)}}
+ }
+ function volume(r,v){
+  if(!r.out)return
+  const g=r.out.gain,t=r.ctx.currentTime
+  g.cancelScheduledValues(t);g.setTargetAtTime(v,t,.005)
+ }
+ function cut(r,server){
+  if(!r.cut){r.s.interruptions=(r.s.interruptions||0)+1;r.cut=true}
+  volume(r,0);r.loud=false;r.until=0
+  if(server){r.blocked=true;r.pending=false}
+  clearTimeout(r.restore)
+  r.restore=setTimeout(()=>{if(run===r&&!r.speaking){r.blocked=false;r.cut=false;volume(r,1);display(r)}},650)
+  display(r)
+ }
+ function monitor(r){
+  const bars=Array.from(document.querySelectorAll('#rtRoom .rtMeter i')),c=r.ctx
+  let prev=clock(),quiet=.003,mark=0,down=0,arm=false,frame=0
+  function tick(t){
+   if(run!==r)return
+   const dt=Math.min(70,Math.max(0,t-prev));prev=t
+   let mic=r.muted?0:r.input.read(),out=r.output?.read()||0
+   if(mic<quiet*2.5)quiet=.982*quiet+.018*mic
+   const voiced=mic>Math.max(.012,Math.min(.055,quiet*3.5))
+   if(voiced){
+    mark+=dt;down=0
+    if(mark>=65){
+     if(!r.speaking){
+      r.speaking=true;r.pending=false;r.hadVoice=true
+      if(r.loud||r.until>t)cut(r,false)
+     }
+     r.lastVoice=t;r.timeMs+=dt
+    }
+   }else{
+    down+=dt
+    if(down>32)mark=0
+    if(r.speaking&&down>115){
+     r.speaking=false;r.pending=true;arm=true
+     if(!r.blocked){r.cut=false;volume(r,1)}
+    }
+   }
+   if(r.blocked&&!r.speaking&&t-r.lastVoice>280){r.blocked=false;r.cut=false;volume(r,1)}
+   if(out>.0045&&!r.cut&&!r.blocked&&!r.speaking){
+    if(arm&&r.lastVoice&&t-r.lastVoice>115&&r.hadVoice){
+     arm=false;r.hadVoice=false
+     const ms=Math.round(t-r.lastVoice+1000*(c.outputLatency||0))
+     if(ms<30000){
+      ;(r.s.delays??=[]).push(ms);set('rtLatency','接话用时约 '+(ms/1000).toFixed(2)+' 秒')
+      r.save()
+     }
+    }
+    r.loud=true;r.pending=false;r.until=t+260
+   }else if(t>r.until)r.loud=false
+   if(++frame%2===0){
+    const strength=Math.min(1,(r.speaking?mic:r.cut?0:out)*10)
+    bars.forEach((b,i)=>{const a=Math.abs(i-24)/25;b.style.height=(4+(1-a*a)*(4+strength*62)*(.23+.77*Math.abs(Math.cos(i*.69+t/237)*Math.sin(t/314+i*.31))))+'px'})
+    const sec=Math.max(0,Math.floor((t-r.begin)/1000))
+    set('rtTimer',[Math.floor(sec/60),sec%60].map(n=>String(n).padStart(2,'0')).join(':'))
+    if(r.ready&&r.heard)display(r)
+   }
+   r.raf=requestAnimationFrame(tick)
+  }
+  r.raf=requestAnimationFrame(tick)
+ }
+ function showRound(r){
+  const {s}=r,q=s.rounds.at(-1)
+  set('rtCount','第 '+Math.min(s.p.total,s.rounds.length||1)+' / '+s.p.total+' 轮')
+  set('rtQ',q?.q||'等待提问…');set('rtA',s.draft||'说话后，这里会显示实时转写。')
+  set('rtEnd',s.rounds.length?'结束面试':'返回设置')
+  const done=s.rounds.filter(q=>q.a)
+  if($('rtLog')&&done.length!==r.logged){
+   $('rtLog').innerHTML=done.map(logRow).join('');$('rtPast').hidden=!done.length;r.logged=done.length
+  }
+ }
+ function accept(r){
+  const {s}=r,q=s.rounds.at(-1)
+  if(!q?.q||q.a!==null||!s.draft.trim())return false
+  q.a=s.draft.trim().slice(0,2400);q.voice=true
+  if(r.timeMs)q.spokenSeconds=Math.max(1,Math.round(r.timeMs/1000))
+  r.timeMs=0;s.draft='';r.grade(q);r.save()
+  return true
+ }
+ function complete(r){
+  if(run!==r)return
+  if(r.s.draft.trim())accept(r)
+  stop();r.done()
+ }
+ function finishSoon(r,ms){
+  clearTimeout(r.finish)
+  r.finish=setTimeout(()=>{
+   if(run!==r)return
+   if(r.speaking||r.loud||r.waiting?.length)return finishSoon(r,320)
+   if(r.s.rounds.length>=r.s.p.total&&(r.s.draft.trim()||r.s.rounds.at(-1)?.a))complete(r)
+  },ms)
+ }
+ function fragment(r,v){
+  const id=v.transcript_id,kind=v.event_type.split('.').pop(),s=r.s
+  let entry=r.parts.get(id)
+  if(!entry){
+   if(!['model','user'].includes(v.source))return
+   entry={who:v.source,final:'',interim:'',q:null,base:null};r.parts.set(id,entry)
+  }
+  if(kind==='delta'&&v.text){
+   if(v.transcription_type==='interim')entry.interim=v.text
+   else{entry.final+=v.text;entry.interim=''}
+  }
+  if(entry.closed)return
+  const actual=entry.final.trim(),partial=entry.interim
+  if(kind==='stop')entry.closed=true
+  if(!actual&&!partial)return
+  if(entry.who==='user'){
+   // The kick-off text must never become a candidate answer.
+   if((actual||partial)===r.kick)return
+   if(entry.closed&&r.pendingTranscript===id)r.pendingTranscript=null
+   else if(!entry.closed)r.pendingTranscript=id
+   if(!entry.q){
+    const q=s.rounds.at(-1)
+    if(!q||q.a!==null){r.pendingTranscript=null;return}
+    entry.q=q;entry.base=s.draft||''
+   }
+   if(s.rounds.at(-1)!==entry.q||entry.q.a!==null)return
+   const text=(entry.base+entry.final).trim().slice(0,2400)
+   s.draft=text
+   set('rtA',(text+partial).slice(0,2400)||'等待转写完成…')
+   if($('rtA'))$('rtA').scrollTop=$('rtA').scrollHeight
+   if(text&&s.rounds.length>=s.p.total)finishSoon(r,kind==='stop'?8000:15000)
+   if(entry.closed&&r.waiting?.length)flush(r)
+  }else{
+   r.heard=true;clearTimeout(r.fuse)
+   if(!actual){set('rtQ',partial);return}
+   if(!entry.q){
+    let q=s.rounds.at(-1)
+    if(q?.a===null&&s.draft.trim()&&!r.resuming){
+     if(/^(?:请|麻烦)?(?:再说一遍|重复一下|重说一遍|没听清|请再问一遍|等一下|稍等)[。！？,.，?！]*$/.test(s.draft.trim())){s.draft='';q.q=''}
+     else if(s.rounds.length>=s.p.total){r.closing=true;finishSoon(r,1500);return}
+     else {accept(r);q=null}
+    }
+    if(!q||q.a!==null){
+     q={q:'',source:'live',a:null,follow:s.rounds.length>0,voice:true}
+     if(!s.rounds.length&&Number.isInteger(s.p.seed)){q.source='seed';q.id=s.p.seed}
+     if(!s.rounds.length&&s.p.recent&&!Number.isInteger(q.id))q.id=r.seedIndex
+     s.rounds.push(q)
+    }
+    entry.q=q;entry.base=r.resuming?'':q.q;r.resuming=false
+   }
+   if(entry.q.a!==null||entry.q!==s.rounds.at(-1))return
+   entry.q.q=(entry.base+entry.final).trim().slice(0,500)
+   showRound(r)
+   if(partial)set('rtQ',entry.q.q+partial)
+  }
+  r.save()
+ }
+ function sendOpen(r){
+  if(run!==r||r.ready||r.dc.readyState!=='open')return
+  r.ready=true;clearTimeout(r.watch);clearTimeout(r.rearm)
+  r.begin=clock();$('rtMute').hidden=false
+  r.kick='现在请开始面试，直接提出'+(r.resuming?'当前未答完的问题。':'第一道题。')
+  r.dc.send(JSON.stringify({event_type:'input',content:[{type:'text',text:r.kick}]}))
+  status('wait','通话已接通','面试官正在提问。')
+  r.fuse=setTimeout(()=>{if(run===r&&!r.heard)stop('未收到面试官的语音转写，请重新连接。')},18000)
+ }
+ function flush(r){
+  if(run!==r)return
+  clearTimeout(r.stall)
+  const saved=r.waiting||[]
+  r.waiting=null
+  for(const event of saved)fragment(r,event)
+ }
+ function message(r,v){
+  if(run!==r||!v)return
+  const t=v.event_type
+  if(t==='interaction.connected')return sendOpen(r)
+  if(t?.startsWith('output.transcript.')){
+   // Transcripts may finish out of audio order. Wait only in the text layer.
+   // RTP playout and microphone capture never depend on transcript completion.
+   const who=v.source||r.parts.get(v.transcript_id)?.who
+   if(!r.resuming&&(r.waiting?.some(x=>x.transcript_id===v.transcript_id)||
+     (who==='model'&&r.pendingTranscript&&r.s.rounds.length&&!r.parts.has(v.transcript_id)))){
+    ;(r.waiting??=[]).push(v)
+    if(r.waiting.length===1)r.stall=setTimeout(()=>flush(r),950)
+    return
+   }
+   return fragment(r,v)
+  }
+  if(t==='output.interrupted'){r.closing=false;clearTimeout(r.finish);cut(r,true);return}
+  if(t==='output.audio.start'){
+   if(!r.speaking){r.cut=false;r.blocked=false;volume(r,1)}
+   if(r.s.rounds.length>=r.s.p.total&&r.s.draft)r.closing=true
+  }
+  if((t==='interaction.status_update'&&v.status==='idle')||t==='output.audio.stop'){
+   if(r.closing)finishSoon(r,600)
+  }
+  if(t==='interaction.requires_reconnection')return stop('当前连接即将到期，已保留问答。请重新连接后继续。')
+  if(t==='interaction.completed'&&r.s.rounds.length===r.s.p.total&&r.s.draft)return complete(r)
+  if(t==='error'||['interaction.cancelled','interaction.completed','interaction.canceled'].includes(t)||v.status==='failed')stop('模型连接已结束，已保存文字记录。请重新连接或改用文字。')
+ }
+ async function connect(s,config,seedIndex,save,grade,done){
+  stop()
+  const r=run={s,save,grade,done,seedIndex,parts:new Map(),ctrl:new AbortController(),ready:false,logged:-1,begin:clock(),timeMs:0,until:0,resuming:!!s.rounds.length}
+  const current=()=>run===r
+  $('rtResume').hidden=true
+  status('wait','正在连接面试官','请允许使用麦克风。')
+  $('rtRoom').scrollIntoView({block:'start'})
+  const fail=msg=>{if(current())stop(msg)}
+  r.watch=setTimeout(()=>fail('连接超时，请检查网络或换用支持 WebRTC 的网络。'),26000)
+  try{
+   r.ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'})
+   await r.ctx.resume()
+   if(!current())return
+   const stream=await navigator.mediaDevices.getUserMedia({video:false,audio:{channelCount:1,autoGainControl:true,noiseSuppression:true,echoCancellation:true}})
+   if(!current()){stream.getTracks().forEach(t=>t.stop());return}
+   r.stream=stream;r.input=meter(r.ctx,stream)
+   const pc=r.pc=new RTCPeerConnection()
+   for(const tr of stream.getAudioTracks()){
+    tr.onended=()=>fail('麦克风连接中断。请检查设备后重连。');pc.addTrack(tr,stream)
+   }
+   pc.ontrack=({track,receiver})=>{
+    if(track.kind!=='audio'||!current())return
+    try{if('jitterBufferTarget' in receiver)receiver.jitterBufferTarget=40}catch{}
+    const audio=new MediaStream([track])
+    r.el=new Audio();r.el.muted=true;r.el.srcObject=audio;r.el.play().catch(()=>{})
+    r.output=meter(r.ctx,audio);r.out=r.ctx.createGain();r.output.node.connect(r.out).connect(r.ctx.destination)
+    track.onended=()=>fail('面试官的声音中断，请重新连接。')
+   }
+   pc.onconnectionstatechange=()=>{
+    if(!current())return
+    clearTimeout(r.lag)
+    if(pc.connectionState==='disconnected')r.lag=setTimeout(()=>fail('网络已断开，文字记录已保留。'),6000)
+    if(['closed','failed'].includes(pc.connectionState))fail('语音传输中断，请检查网络后重连。')
+   }
+   const dc=r.dc=pc.createDataChannel('events')
+   dc.onopen=()=>{if(current()&&!r.ready)r.rearm=setTimeout(()=>sendOpen(r),400)}
+   dc.onmessage=async ev=>{
+    try{
+     const raw=typeof ev.data==='string'?ev.data:ev.data instanceof Blob?await ev.data.text():new TextDecoder().decode(ev.data)
+     const data=JSON.parse(raw)
+     for(const v of data.events||[data])message(r,v)
+    }catch{fail('实时转写格式异常。已保存此前的文字记录。')}
+   }
+   dc.onerror=dc.onclose=()=>fail('实时连接中断，请重新连接。')
+   status('wait','正在建立语音连接','接通后，面试官会直接提问。')
+   const opt={method:'POST',headers:{'content-type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:r.ctrl.signal}
+   const [res]=await Promise.all([fetch(url,{...opt,body:JSON.stringify({...config,consent:true})}),pc.createOffer().then(offer=>pc.setLocalDescription(offer))])
+   if(!current())return
+   const x=await res.json()
+   if(!res.ok)return fail(x.error||'创建通话失败，请重试。')
+   if(!x.interactionId||!/^auth_tokens\/[a-f0-9]{64}$/i.test(x.authToken))return fail('未能取得有效的临时通话凭据。')
+   const endpoint='https://generativelanguage.googleapis.com/v1beta/interactions/'+encodeURIComponent(x.interactionId)+':webrtc?auth_token='+encodeURIComponent(x.authToken)
+   const signal=await fetch(endpoint,{...opt,body:JSON.stringify({offer_sdp:pc.localDescription.sdp})})
+   if(!current())return
+   if(!signal.ok)return fail(signal.status===429?'Gemini 实时额度暂不可用，请稍后重试。':'Gemini 未能建立音频连接，请检查服务可用地区和网络。')
+   const answer=await signal.json()
+   await pc.setRemoteDescription({type:'answer',sdp:answer.answer_sdp})
+   if(current())monitor(r)
+  }catch(err){
+   fail(err.name==='NotAllowedError'?'麦克风未获授权，请在浏览器地址栏允许后再试。':err.name==='NotFoundError'?'没有可用的麦克风。':'无法接通 Gemini Live，请检查网络后重试。')
+  }
+ }
+ window.addEventListener('pagehide',()=>stop('已离开面试页，麦克风已关闭。'))
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop('页面已转到后台，麦克风已关闭。');else if($('rtCheck')?.classList.contains('rtBad'))check()})
+ return {check,setup,room,connect,mute,stop,active:()=>!!run}
+})()
 // The browser holds drafts and transcripts. Online inference requires a user action.
 const PMExam = (() => {
   const key='pm.interview.exam.v2', previousKey='pm.interview.exam.v1', bank=DATA.hiring, roles=DATA.roles;
@@ -2933,7 +3380,7 @@ const PMExam = (() => {
     return Number.isInteger(p.seed)&&bank[p.seed]?[p.seed,...result.filter(i=>i!==p.seed)]:result;
   }
 
-  const sourceName={seed:'题库指定开场',ai:'在线 AI 出题',review:'原题重练'};
+  const sourceName={live:'Gemini Live 语音',seed:'题库指定开场',ai:'在线 AI 出题',review:'原题重练'};
   function stats(s){
     const answered=s.rounds.filter(q=>q.a&&q.grade);
     const dims=PMModel.dimensions.map((_,i)=>answered.reduce((sum,q)=>sum+q.grade.dims[i],0)*5/s.p.total);
@@ -2962,7 +3409,7 @@ const PMExam = (() => {
     const p=state.config;
     const field=(name,label,ph,n,limit)=>`<label class="xeField"><span>${label}</span><textarea rows="${n}" data-xf="${name}" maxlength="${limit}" placeholder="${e(ph)}">${e(p[name])}</textarea></label>`;
     return `<div class="xeFrame">
-    <div class="xeIntro">${emblem()}<div><h2>AI 面试官</h2><p>选好岗位，和面试官聊一场。根据你的回答继续追问，结束后逐题复盘。</p></div></div>
+    <div class="xeIntro">${emblem()}<div><h2>AI 面试官</h2><p>选好岗位，直接开口。面试官会根据你的回答追问，结束后逐题复盘。</p></div></div>
     <div class="xeSetup"><div class="xeConfig">
       <div class="xeCols"><label class="xeField"><span>岗位方向</span><div class="xeSelect"><select data-xf="r">${roles.map((x,i)=>`<option value="${i}" ${p.r===i?'selected':''}>${e(x.title)}</option>`).join('')}</select>${ico('chevron-down')}</div></label>
       <label class="xeField"><span>目标岗位</span><input type="text" maxlength="60" data-xf="role" value="${e(p.role)}" placeholder="如 AI 客服产品经理"></label></div>
@@ -2972,15 +3419,19 @@ const PMExam = (() => {
       <details class="xeOptional" ${p.jd||p.bio?'open':''}><summary>岗位描述与项目背景 <small>选填</small></summary>
       ${field('jd','岗位要求（JD）','粘贴目标职位的核心职责，留空使用所选方向的练习岗位。',3,2400)}
       ${field('bio','简历或项目经历','只保留你亲自做过的事。请隐去姓名、联系方式和公司信息。',3,1600)}${importFields(p)}</details>
-      ${PMVoice.config()}
-    </div>
-    <div class="xeActions">
+      <div class="rtFormat">
       <fieldset><legend>面试风格</legend><div class="xeOptions">${styles.map((x,i)=>`<label><input type="radio" name="exstyle" data-xf="style" value="${i}" ${p.style===i?'checked':''}><span>${x}</span></label>`).join('')}</div></fieldset>
       <fieldset><legend>面试轮数 <small>含追问</small></legend><div class="xeOptions">${[3,5,8].map(n=>`<label><input type="radio" name="exrounds" data-xf="total" value="${n}" ${p.total===n?'checked':''}><span>${n} 轮</span></label>`).join('')}</div></fieldset>
-      ${PMVoice.captions()}
+      </div>
+    </div>
+    <div class="xeActions">
+      ${PMRT.setup()}
+      <div class="rtAlt"><h3>其他面试方式</h3>
+      <p>分段语音可以修改转写再提交，接话会慢一些。</p>
+      <details id="rtOptions"><summary>分段语音设置</summary>${PMVoice.config()}${PMVoice.captions()}</details>
       ${PMVoice.consent()}
-      <div class="vcStarts"><button type="button" data-ex="voice" class="xeButton primary">${PMVoice.mic}开始语音面试</button>
-      ${invoke('ai','文字面试','','messages-square')}</div>
+      <div class="vcStarts"><button type="button" data-ex="voice" class="xeButton">${PMVoice.mic}分段语音面试</button>
+      ${invoke('ai','文字面试','','messages-square')}</div></div>
         </div></div></div>${archive()}`;
   }
   function importFields(p){
@@ -3006,6 +3457,7 @@ const PMExam = (() => {
   function stage(s){
     if(s.reviewing)return `<div class="xeFrame"><div class="xeInside"><h2>正在生成面试复盘</h2><p>已收到 ${s.rounds.filter(q=>q.grade).length} / ${s.rounds.filter(q=>q.a).length} 份逐题点评。麦克风已关闭。</p>
     ${working?loading():`<div class="xeAlert" role="alert"><p>${e(notice||'有评分未完成，问答已保留。')}</p>${invoke('review','继续生成报告','primary','rotate-ccw')}</div>`}</div></div>`
+    if(s.rt)return PMRT.room(s,roleName(s.p),styles[s.p.style])
     const done=s.rounds.filter(x=>x.a!=null), q=s.rounds.at(-1), ready=q&&q.a===null, n=done.length;
     const interrupted=!working&&s.pending;
     return `<div class="xeFrame"><div class="xeRoomHead"><div>${emblem()}<div><h2>AI 面试官</h2><p>${e(roleName(s.p))} · ${styles[s.p.style]}</p></div></div>
@@ -3040,6 +3492,7 @@ const PMExam = (() => {
         <p>跳过和提前结束时未答的题目按 0 分计，不产生 AI 评语。模型意见供练习参考，请核对改写中的事实和数字，分数不预测录用结果。</p>
         ${models.length?`<p class="xeSub">本场评分模型　${e(models.join('、'))}</p>`:''}
       </details>
+      ${s.delays?.length?`<div class="rtRecap"><b>实时语音 · 接话用时</b><p>${s.delays.map(ms=>(Number(ms)/1000).toFixed(2)+' 秒').join('　/　')}</p><small>根据本机麦克风和播放信号估算。环境噪声、耳机及网络可能影响结果。</small></div>`:''}
       ${PMVoiceReport.view(s)}
       ${focus?`<div class="xeTip vcFocus">${invoke('redo:'+focus.i,'重练最低分题 · 第 '+(focus.i+1)+' 题','','rotate-ccw')}</div>`:''}
       <div class="xeRow"><h3>逐题点评</h3>${invoke(activeArchive>=0?'closeArchive':'again',activeArchive>=0?'返回':'再面一场','primary','rotate-ccw')}</div>
@@ -3080,8 +3533,28 @@ const PMExam = (() => {
   }
   function syncVoice(){
     const s=state?.current
-    if(live&&s?.voice&&!s.complete&&!working&&!s.reviewing)
+    if(live&&!s)PMRT.check()
+    if(live&&s?.voice&&!s.rt&&!s.complete&&!working&&!s.reviewing)
       PMVoice.bind(s,()=>state?.current,persist,()=>query('answer'),()=>{s.voice=false;voiceLive=false;paint()},voiceLive)
+  }
+  function realtime(s){
+    if(!s){
+      const agree=document.getElementById('rtAgree')
+      if(!agree?.checked){agree?.focus();return toast('请先确认年龄和练习材料的使用方式。')}
+      const p={...state.config},voiceName=document.querySelector('input[name=rtVoice]:checked')?.value||'male'
+      activeArchive=-1;notice='';voiceLive=false;PMVoice.reset()
+      s=state.current={online:true,startedAt:Date.now(),p,voice:true,rt:true,voiceName,rounds:[],draft:'',date:new Date().toLocaleDateString('zh-CN'),complete:false,pending:''}
+      delete state.config.seed
+    }
+    paint()
+    const p=s.p,first=plan(p)[0],prior=s.rounds.filter(q=>q.a).map(({q,a})=>({q,a})),open=s.rounds.at(-1)
+    const data={role:roleName(p),jd:p.jd||roles[p.r].jd,bio:p.bio||'',style:styles[p.style],requirements:p.requirements,
+      topic:bank[first]?.q||'',seed:open?.a===null?open.q:bank[p.seed]?.q||(p.recent?bank[first]?.q:'')||'',
+      total:p.total,history:prior,voice:s.voiceName}
+    PMRT.connect(s,data,first,persist,q=>{
+      const i=s.rounds.indexOf(q)
+      gradeLater(s,q,{question:q.q,answer:q.a,style:styles[p.style],total:p.total,role:roleName(p),round:i+1,history:s.rounds.slice(0,i).map(({q,a})=>({q,a}))})
+    },()=>finishHere(s))
   }
   function start(voice=false){
     if(working||state.current)return;
@@ -3196,6 +3669,19 @@ const PMExam = (() => {
       cancel();PMVoice.reset();voiceLive=false;notice='已停止等待。已发出的内容可能仍在处理，本次结果不计入成绩。';return paint();
     }
     if(working)return;
+    if(task==='rtCheck')return PMRT.check()
+    if(task==='rt'&&!s)return realtime()
+    if(task==='rtResume'&&s?.rt&&!PMRT.active())return realtime(s)
+    if(task==='rtMute')return PMRT.mute()
+    if((task==='rtEnd'||task==='rtText')&&s?.rt){
+      if(task==='rtEnd'&&s.rounds.length&&!confirm('结束面试并生成复盘？只使用已转写的回答，未答题按零分计。'))return
+      PMRT.stop()
+      if(task==='rtText'){s.rt=false;s.voice=false;return s.rounds.length?paint(true):query('opening')}
+      if(!s.rounds.length){if(Number.isInteger(s.p.seed))state.config.seed=s.p.seed;state.current=null;return paint()}
+      const q=s.rounds.at(-1)
+      if(q.a===null&&s.draft.trim()){q.a=s.draft.trim();q.voice=true;s.draft=''}
+      return finishHere(s)
+    }
     if(task==='unseed'){delete state.config.seed;return paint()}
     if(task==='import'){
       const p=state.config,w=saved('pm.interview.1').work||{};
@@ -3229,6 +3715,7 @@ const PMExam = (() => {
       if(!q||from.legacy)return;
       saveReport();activeArchive=-1;notice='';
       const p={...from.p,total:1};
+      if(from.rt){state.config={...from.p,seed:undefined};if(Number.isInteger(q.id))state.config.seed=q.id;state.config.requirements=('第一题请原样提问「'+q.q+'」').slice(0,450);return paint()}
       voiceLive=!!from.voice;if(voiceLive)PMVoice.unlock();state.current={online:true,startedAt:Date.now(),voice:voiceLive,p,rounds:[{id:q.id,q:q.q,a:null,source:'review',follow:false}],draft:'',date:new Date().toLocaleDateString('zh-CN'),complete:false,pending:''};
       paint(true);
     }
@@ -3268,10 +3755,10 @@ const PMExam = (() => {
     nav('interview/5')
   }
   function clear(){
-    cancel();PMVoice.reset();voiceLive=false;for(const v of reviews.values())v.ctrl.abort();reviews.clear();state=null;activeArchive=-1;legacy=[];notice='';durable=true;
+    cancel();PMRT.stop();PMVoice.reset();voiceLive=false;for(const v of reviews.values())v.ctrl.abort();reviews.clear();state=null;activeArchive=-1;legacy=[];notice='';durable=true;
     try{localStorage.removeItem(key);localStorage.removeItem(previousKey)}catch{}
   }
-  return {fromCard,view:shell,mounted(active){live=!!active;if(!live){voiceLive=false;PMVoice.leaving()}else syncVoice()},clear};
+  return {fromCard,view:shell,mounted(active){live=!!active;if(!live){PMRT.stop();voiceLive=false;PMVoice.leaving()}else{if(PMRT.active()&&document.getElementById('rtResume')?.hidden===false)PMRT.stop();syncVoice()}},clear};
 })();
 // Keep drafts separate from course backups. Network requests start only on an explicit AI action.
 const PMCoach=(()=>{
